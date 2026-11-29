@@ -1,0 +1,4696 @@
+{
+  "train": {
+    "matrix": [
+      {
+        "name": "-tr, --trainFile",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "train_file_desc",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "-va, --valFile",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "val_file_desc",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "-te, --testFile",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "test_file_desc",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "-od, --outputDir",
+        "format_key": "help_train_matrix__od_outputdir_format",
+        "meaning_key": "train_output_dir_desc",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": "runs/manual_run/model"
+      },
+      {
+        "name": "-lm, --numLM",
+        "format_key": "help_train_matrix__lm_numlm_format",
+        "meaning_key": "num_lm_desc",
+        "group_key": "help_group_model",
+        "type": "int",
+        "default": 1024,
+        "cli_meaning_key": "cli_meaning_num_lm_desc"
+      },
+      {
+        "name": "-lcs, --lmChunkSize",
+        "format_key": "help_train_matrix__lcs_lmchunksize_format",
+        "meaning_key": "lm_chunk_size_desc",
+        "group_key": "help_group_runtime",
+        "type": "int",
+        "default": 128
+      },
+      {
+        "name": "-cpc, --checkpointChunks",
+        "format_key": "help_train_matrix__cpc_checkpointchunks_format",
+        "meaning_key": "checkpoint_chunks_desc",
+        "group_key": "help_group_runtime",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "-df, --discreteFile",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "discrete_file_desc",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "-el, --elastic",
+        "format_key": "help_train_matrix__el_elastic_format",
+        "meaning_key": "elastic_desc",
+        "group_key": "help_group_loss",
+        "type": "float",
+        "default": [
+          0.01,
+          0.5
+        ],
+        "multiple": true,
+        "cli_meaning_key": "cli_meaning_elastic_desc"
+      },
+      {
+        "name": "-mm, --modelMode",
+        "format_key": "help_train_matrix__mm_modelmode_format",
+        "meaning_key": "model_mode_desc",
+        "group_key": "help_group_model",
+        "type": "str",
+        "default": "dense",
+        "choices": [
+          "dense",
+          "sparse"
+        ]
+      },
+      {
+        "name": "--kernel",
+        "format_key": "help_train_matrix__kernel_format",
+        "meaning_key": "kernel_desc",
+        "group_key": "help_group_model",
+        "type": "str",
+        "default": "rbf",
+        "choices": [
+          "rbf",
+          "rbf_like",
+          "rbf-like",
+          "euclidean",
+          "l2",
+          "cosine",
+          "cos",
+          "poly",
+          "polynomial",
+          "custom"
+        ]
+      },
+      {
+        "name": "--kernelKwargs",
+        "format_key": "help_train_matrix__kernelkwargs_format",
+        "meaning_key": "kernel_kwargs_desc",
+        "group_key": "help_group_model",
+        "type": "str",
+        "default": ""
+      },
+      {
+        "name": "--customKernelFile",
+        "format_key": "help_train_matrix__kernelkwargs_format",
+        "meaning_key": "custom_kernel_file_desc",
+        "group_key": "help_group_model",
+        "type": "str",
+        "default": ""
+      },
+      {
+        "name": "--customKernelFunc",
+        "format_key": "help_train_matrix__customkernelfunc_format",
+        "meaning_key": "custom_kernel_func_desc",
+        "group_key": "help_group_model",
+        "type": "str",
+        "default": "custom_kernel",
+        "cli_meaning_key": "cli_meaning_custom_kernel_func_desc"
+      },
+      {
+        "name": "-elp, --elasticPos",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "elastic_pos_desc",
+        "group_key": "help_group_loss",
+        "type": "float",
+        "default": null,
+        "multiple": true
+      },
+      {
+        "name": "-elw, --elasticW",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "elastic_w_desc",
+        "group_key": "help_group_loss",
+        "type": "float",
+        "default": null,
+        "multiple": true
+      },
+      {
+        "name": "-elv, --elasticVote",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "elastic_vote_desc",
+        "group_key": "help_group_loss",
+        "type": "float",
+        "default": null,
+        "multiple": true
+      },
+      {
+        "name": "-umu, --updateMu",
+        "format_key": "help_train_matrix__cpc_checkpointchunks_format",
+        "meaning_key": "update_mu_desc",
+        "group_key": "help_group_training",
+        "type": "bool",
+        "default": true,
+        "cli_meaning_key": "cli_meaning_update_mu_desc"
+      },
+      {
+        "name": "-ustd, --updateStd",
+        "format_key": "help_train_matrix__ustd_updatestd_format",
+        "meaning_key": "update_std_desc",
+        "group_key": "help_group_training",
+        "type": "bool",
+        "default": false,
+        "cli_meaning_key": "cli_meaning_update_std_desc"
+      },
+      {
+        "name": "-zn, --zScoreNorm",
+        "format_key": "help_train_matrix__ustd_updatestd_format",
+        "meaning_key": "zscore_desc",
+        "group_key": "help_group_data",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "-old, --offloadDevice",
+        "format_key": "help_train_matrix__old_offloaddevice_format",
+        "meaning_key": "offload_device_desc",
+        "group_key": "help_group_runtime",
+        "type": "str",
+        "default": "cpu"
+      },
+      {
+        "name": "-eo, --expandOn",
+        "format_key": "help_train_matrix__eo_expandon_format",
+        "meaning_key": "expand_on_desc",
+        "group_key": "help_group_runtime",
+        "type": "str",
+        "default": "compute",
+        "choices": [
+          "gpu",
+          "compute",
+          "offload",
+          "cpu",
+          "table"
+        ],
+        "cli_meaning_key": "cli_meaning_expand_on_desc"
+      },
+      {
+        "name": "-pol, --pinOffload",
+        "format_key": "help_train_matrix__cpc_checkpointchunks_format",
+        "meaning_key": "pin_offload_desc",
+        "group_key": "help_group_runtime",
+        "type": "bool",
+        "default": true,
+        "cli_meaning_key": "cli_meaning_pin_offload_desc"
+      },
+      {
+        "name": "-wpf, --wPerFeature",
+        "format_key": "help_train_matrix__cpc_checkpointchunks_format",
+        "meaning_key": "w_per_feature_desc",
+        "group_key": "help_group_model",
+        "type": "bool",
+        "default": true,
+        "cli_meaning_key": "cli_meaning_w_per_feature_desc"
+      },
+      {
+        "name": "-vpc, --votePerComb",
+        "format_key": "help_train_matrix__cpc_checkpointchunks_format",
+        "meaning_key": "vote_per_comb_desc",
+        "group_key": "help_group_model",
+        "type": "bool",
+        "default": true,
+        "cli_meaning_key": "cli_meaning_vote_per_comb_desc"
+      },
+      {
+        "name": "-bs, --batchSize",
+        "format_key": "help_train_matrix__bs_batchsize_format",
+        "meaning_key": "batch_size_desc",
+        "group_key": "help_group_training",
+        "type": "int",
+        "default": 64,
+        "cli_meaning_key": "cli_meaning_batch_size_desc"
+      },
+      {
+        "name": "-gas, --gradAccumSteps",
+        "format_key": "help_train_matrix__gas_gradaccumsteps_format",
+        "meaning_key": "grad_accum_steps_desc",
+        "group_key": "help_group_training",
+        "type": "int",
+        "default": 1
+      },
+      {
+        "name": "-ep, --epoches",
+        "format_key": "help_train_matrix__ep_epoches_format",
+        "meaning_key": "epoches_desc",
+        "group_key": "help_group_training",
+        "type": "int",
+        "default": 10000,
+        "cli_meaning_key": "cli_meaning_epoches_desc"
+      },
+      {
+        "name": "-st, --earlyStopThres",
+        "format_key": "help_train_matrix__st_earlystopthres_format",
+        "meaning_key": "early_stop_thres_desc",
+        "group_key": "help_group_training",
+        "type": "int",
+        "default": 500,
+        "cli_meaning_key": "cli_meaning_early_stop_thres_desc"
+      },
+      {
+        "name": "-dv, --device",
+        "format_key": "help_train_matrix__dv_device_format",
+        "meaning_key": "device_desc",
+        "group_key": "help_group_runtime",
+        "type": "str",
+        "default": "auto",
+        "cli_meaning_key": "cli_meaning_device_desc"
+      },
+      {
+        "name": "-dt, --dtype",
+        "format_key": "help_train_matrix__dt_dtype_format",
+        "meaning_key": "dtype_desc",
+        "group_key": "help_group_runtime",
+        "type": "str",
+        "default": "float32",
+        "choices": [
+          "float32",
+          "float16"
+        ],
+        "cli_meaning_key": "cli_meaning_dtype_desc"
+      },
+      {
+        "name": "--seed",
+        "format_key": "help_train_matrix__seed_format",
+        "meaning_key": "seed_desc",
+        "group_key": "help_group_training",
+        "type": "int",
+        "default": 42,
+        "cli_meaning_key": "cli_meaning_seed_desc"
+      },
+      {
+        "name": "-om, --optMode",
+        "format_key": "help_train_matrix__om_optmode_format",
+        "meaning_key": "opt_mode_desc",
+        "group_key": "help_group_optimizer",
+        "type": "str",
+        "default": "global",
+        "choices": [
+          "global",
+          "custom"
+        ]
+      },
+      {
+        "name": "-so, --sparseOpt",
+        "format_key": "help_train_matrix__so_sparseopt_format",
+        "meaning_key": "sparse_opt_desc",
+        "group_key": "help_group_optimizer",
+        "type": "str",
+        "default": "SparseAdam",
+        "choices": [
+          "SparseAdam",
+          "Adagrad",
+          "SGD"
+        ]
+      },
+      {
+        "name": "-slr, --sparseLR",
+        "format_key": "help_train_matrix__slr_sparselr_format",
+        "meaning_key": "sparse_lr_desc",
+        "group_key": "help_group_optimizer",
+        "type": "str",
+        "default": "lr=0.01"
+      },
+      {
+        "name": "-splr, --sparsePosLR",
+        "format_key": "help_train_matrix__slr_sparselr_format",
+        "meaning_key": "help_train_matrix__splr_sparseposlr_meaning",
+        "group_key": "help_group_optimizer",
+        "type": "str",
+        "default": "lr=0.01"
+      },
+      {
+        "name": "-swlr, --sparseWLR",
+        "format_key": "help_train_matrix__slr_sparselr_format",
+        "meaning_key": "help_train_matrix__swlr_sparsewlr_meaning",
+        "group_key": "help_group_optimizer",
+        "type": "str",
+        "default": "lr=0.01"
+      },
+      {
+        "name": "-svlr, --sparseVoteLR",
+        "format_key": "help_train_matrix__slr_sparselr_format",
+        "meaning_key": "help_train_matrix__svlr_sparsevotelr_meaning",
+        "group_key": "help_group_optimizer",
+        "type": "str",
+        "default": "lr=0.01"
+      },
+      {
+        "name": "-do, --denseOpt",
+        "format_key": "help_train_matrix__do_denseopt_format",
+        "meaning_key": "dense_opt_desc",
+        "group_key": "help_group_optimizer",
+        "type": "str",
+        "default": "AdamW",
+        "choices": [
+          "AdamW",
+          "Adam",
+          "SGD",
+          "RMSprop"
+        ]
+      },
+      {
+        "name": "-dlr, --denseLR",
+        "format_key": "help_train_matrix__dlr_denselr_format",
+        "meaning_key": "dense_lr_desc",
+        "group_key": "help_group_optimizer",
+        "type": "str",
+        "default": "lr=0.001"
+      },
+      {
+        "name": "--enableVis",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "enable_vis_desc",
+        "group_key": "help_group_visualization",
+        "type": "flag",
+        "default": false
+      },
+      {
+        "name": "--disableVis",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "disable_vis_desc",
+        "group_key": "help_group_visualization",
+        "type": "flag",
+        "default": false
+      },
+      {
+        "name": "--visTemplate",
+        "format_key": "help_train_matrix__vistemplate_format",
+        "meaning_key": "vis_template_desc_arg",
+        "group_key": "help_group_visual_style",
+        "type": "str",
+        "default": "default"
+      },
+      {
+        "name": "--saveVisConfig",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "save_vis_config_desc_arg",
+        "group_key": "help_group_visualization",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--visOverrides",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "vis_overrides_desc_arg",
+        "group_key": "help_group_visualization",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--visInterval",
+        "format_key": "help_train_matrix__visinterval_format",
+        "meaning_key": "vis_interval_desc_arg",
+        "group_key": "help_group_visualization",
+        "type": "int",
+        "default": 1,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--visFps",
+        "format_key": "help_train_matrix__visinterval_format",
+        "meaning_key": "vis_fps_desc_arg",
+        "group_key": "help_group_visualization",
+        "type": "int",
+        "default": 20,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--visVideoName",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "vis_video_name_desc_arg",
+        "group_key": "help_group_visualization",
+        "type": "str",
+        "default": "umap_training.mp4",
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--samplePointSize",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "sample_point_size_desc_arg",
+        "group_key": "help_group_visual_style",
+        "type": "float",
+        "default": 1.3,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkPointSize",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "landmark_point_size_desc_arg",
+        "group_key": "help_group_visual_style",
+        "type": "float",
+        "default": 10.0,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--wrongPointSize",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "wrong_point_size_desc_arg",
+        "group_key": "help_group_visual_style",
+        "type": "float",
+        "default": 1.3,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--showLandmarkTrajectory",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "show_landmark_trajectory_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "type": "flag",
+        "default": false,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--hideLandmarkTrajectory",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "hide_landmark_trajectory_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "type": "flag",
+        "default": true
+      },
+      {
+        "name": "--landmarkTrajectoryInterval",
+        "format_key": "help_train_matrix__visinterval_format",
+        "meaning_key": "landmark_trajectory_interval_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "type": "int",
+        "default": 1,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryWindow",
+        "format_key": "help_train_matrix__visinterval_format",
+        "meaning_key": "landmark_trajectory_window_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "type": "int",
+        "default": 1,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryAlpha",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "landmark_trajectory_alpha_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "type": "float",
+        "default": 0.35,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryLinewidth",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "landmark_trajectory_linewidth_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "type": "float",
+        "default": 1.2,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryFadeOut",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "landmark_trajectory_fade_out_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "type": "str",
+        "default": null,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryFadeBasis",
+        "format_key": "help_train_matrix__landmarktrajectoryfadebasis_format",
+        "meaning_key": "landmark_trajectory_fade_basis_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "type": "str",
+        "default": "epoch",
+        "choices": [
+          "epoch",
+          "time",
+          "frame"
+        ],
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryFadeRule",
+        "format_key": "help_train_matrix__landmarktrajectoryfaderule_format",
+        "meaning_key": "landmark_trajectory_fade_rule_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "type": "str",
+        "default": "older_than",
+        "choices": [
+          "older_than",
+          "before",
+          "after",
+          "linear"
+        ],
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryFadeTimeUnit",
+        "format_key": "help_train_matrix__landmarktrajectoryfadetimeunit_format",
+        "meaning_key": "landmark_trajectory_fade_time_unit_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "type": "str",
+        "default": "seconds",
+        "choices": [
+          "seconds",
+          "minutes"
+        ],
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryFadeAlphaScale",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "landmark_trajectory_fade_alpha_scale_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "type": "float",
+        "default": 0.25,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--sampleAlpha",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "sample_alpha_desc_arg",
+        "group_key": "help_group_visual_style",
+        "type": "float",
+        "default": 0.5,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkAlpha",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "landmark_alpha_desc_arg",
+        "group_key": "help_group_visual_style",
+        "type": "float",
+        "default": 1.0,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--wrongAlpha",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "wrong_alpha_desc_arg",
+        "group_key": "help_group_visual_style",
+        "type": "float",
+        "default": 0.7,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--visDpi",
+        "format_key": "help_train_matrix__visinterval_format",
+        "meaning_key": "vis_dpi_desc_arg",
+        "group_key": "help_group_visual_style",
+        "type": "int",
+        "default": 300,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--visFigsize",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "vis_figsize_desc_arg",
+        "group_key": "help_group_visual_style",
+        "type": "str",
+        "default": [
+          14,
+          10
+        ],
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--sampleColorPalette",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "sample_palette_desc_arg",
+        "group_key": "help_group_visual_style",
+        "type": "str",
+        "default": "academic",
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkColorPalette",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "landmark_palette_desc_arg",
+        "group_key": "help_group_visual_style",
+        "type": "str",
+        "default": "academic_landmark",
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--classColors",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "class_colors_desc_arg",
+        "group_key": "help_group_visual_style",
+        "type": "str",
+        "default": {},
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkColors",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "landmark_colors_desc_arg",
+        "group_key": "help_group_visual_style",
+        "type": "str",
+        "default": {},
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--classNameMap",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "class_name_map_desc_arg",
+        "group_key": "help_group_visual_style",
+        "type": "str",
+        "default": {},
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--makeVideo",
+        "format_key": "help_train_matrix__makevideo_format",
+        "meaning_key": "make_video_desc_arg",
+        "group_key": "help_group_visualization",
+        "type": "<lambda>",
+        "default": true,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--useLinuxTmpFrames",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "use_linux_tmp_frames_desc_arg",
+        "group_key": "help_group_runtime",
+        "type": "flag",
+        "default": false,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--noLinuxTmpFrames",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "no_linux_tmp_frames_desc_arg",
+        "group_key": "help_group_runtime",
+        "type": "flag",
+        "default": true
+      },
+      {
+        "name": "--tmpFlushEveryNFrames",
+        "format_key": "help_train_matrix__visinterval_format",
+        "meaning_key": "tmp_flush_every_n_frames_desc_arg",
+        "group_key": "help_group_runtime",
+        "type": "int",
+        "default": 20,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--tmpFlushFreeRatio",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "tmp_flush_free_ratio_desc_arg",
+        "group_key": "help_group_runtime",
+        "type": "float",
+        "default": 0.15,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--tmpFlushMinFreeGb",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "tmp_flush_min_free_gb_desc_arg",
+        "group_key": "help_group_runtime",
+        "type": "float",
+        "default": 1.0,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--useLinuxTmpModels",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "use_linux_tmp_models_desc_arg",
+        "group_key": "help_group_runtime",
+        "type": "flag",
+        "default": null
+      },
+      {
+        "name": "--noLinuxTmpModels",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "no_linux_tmp_models_desc_arg",
+        "group_key": "help_group_runtime",
+        "type": "flag",
+        "default": true
+      },
+      {
+        "name": "--tmpFlushEveryNModelSaves",
+        "format_key": "help_train_matrix__visinterval_format",
+        "meaning_key": "tmp_flush_every_n_model_saves_desc_arg",
+        "group_key": "help_group_runtime",
+        "type": "int",
+        "default": null
+      },
+      {
+        "name": "--saveProcessCheckpoints",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "save_process_ckpt_desc_arg",
+        "group_key": "help_group_checkpoints",
+        "type": "flag",
+        "default": false
+      },
+      {
+        "name": "--keepLastProcessCheckpoints",
+        "format_key": "help_train_matrix__keeplastprocesscheckpoints_format",
+        "meaning_key": "keep_last_process_ckpt_desc_arg",
+        "group_key": "help_group_checkpoints",
+        "type": "int",
+        "default": 0
+      },
+      {
+        "name": "--saveNoVisCheckpoints",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "save_no_vis_ckpt_desc_arg",
+        "group_key": "help_group_checkpoints",
+        "type": "flag",
+        "default": false
+      },
+      {
+        "name": "--checkpointInterval",
+        "format_key": "help_train_matrix__keeplastprocesscheckpoints_format",
+        "meaning_key": "checkpoint_interval_desc_arg",
+        "group_key": "help_group_checkpoints",
+        "type": "int",
+        "default": 0
+      },
+      {
+        "name": "--checkpointEpochs",
+        "format_key": "help_train_matrix__kernelkwargs_format",
+        "meaning_key": "checkpoint_epochs_desc_arg",
+        "group_key": "help_group_checkpoints",
+        "type": "str",
+        "default": ""
+      },
+      {
+        "name": "--processCheckpointDir",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "process_checkpoint_dir_desc_arg",
+        "group_key": "help_group_checkpoints",
+        "type": "str",
+        "default": null,
+        "cli_meaning_key": "cli_meaning_process_checkpoint_dir_desc_arg",
+        "derived_default_key": "cli_default_checkpoint_directory"
+      }
+    ],
+    "sequence": [
+      {
+        "name": "data.feature_columns",
+        "format_key": "help_train_sequence_data_feature_columns_format",
+        "meaning_key": "config_module_feature_column_name_tabular_data",
+        "group_key": "help_group_data",
+        "type": "JSON",
+        "default": []
+      },
+      {
+        "name": "data.field_map.mask",
+        "format_key": "help_train_sequence_data_field_map_mask_format",
+        "meaning_key": "config_module_optional_mask_field_name",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": "mask"
+      },
+      {
+        "name": "data.field_map.sample_id",
+        "format_key": "help_train_sequence_data_field_map_sample_id_format",
+        "meaning_key": "config_module_sample_identification_field_name",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": "sample_id"
+      },
+      {
+        "name": "data.field_map.x",
+        "format_key": "help_train_sequence_data_field_map_x_format",
+        "meaning_key": "config_module_feature_field_name",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": "x"
+      },
+      {
+        "name": "data.field_map.y",
+        "format_key": "help_train_sequence_data_field_map_y_format",
+        "meaning_key": "config_module_label_field_name",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": "y"
+      },
+      {
+        "name": "data.input_format",
+        "format_key": "help_train_sequence_data_input_format_format",
+        "meaning_key": "config_module_locks_input_format",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null,
+        "choices": [
+          "BF",
+          "BLD",
+          "BCHW"
+        ]
+      },
+      {
+        "name": "data.label_columns",
+        "format_key": "help_train_sequence_data_feature_columns_format",
+        "meaning_key": "config_module_label_column_name_table_data",
+        "group_key": "help_group_data",
+        "type": "JSON",
+        "default": []
+      },
+      {
+        "name": "data.label_names",
+        "format_key": "help_train_sequence_data_feature_columns_format",
+        "meaning_key": "config_module_category_names_order_model_output",
+        "group_key": "help_group_data",
+        "type": "JSON",
+        "default": []
+      },
+      {
+        "name": "data.nan_policy",
+        "format_key": "help_train_sequence_data_nan_policy_format",
+        "meaning_key": "config_module_non_finite_feature_processing_strategy",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": "error",
+        "choices": [
+          "error",
+          "zero"
+        ]
+      },
+      {
+        "name": "data.normalization",
+        "format_key": "help_train_sequence_data_normalization_format",
+        "meaning_key": "config_module_numerical_normalization",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": "none",
+        "choices": [
+          "none",
+          "zscore",
+          "minmax"
+        ]
+      },
+      {
+        "name": "data.test_path",
+        "format_key": "help_train_sequence_data_test_path_format",
+        "meaning_key": "config_module_optional_test_set_file_path",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "data.train_path",
+        "format_key": "help_train_sequence_data_train_path_format",
+        "meaning_key": "config_module_path_training_set_file",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "data.validation_path",
+        "format_key": "help_train_sequence_data_train_path_format",
+        "meaning_key": "config_module_path_validation_set_file",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "evaluation.metrics",
+        "format_key": "help_train_sequence_data_feature_columns_format",
+        "meaning_key": "config_module_evaluation_metrics_enabled_current_task",
+        "group_key": "help_group_evaluation",
+        "type": "JSON",
+        "default": []
+      },
+      {
+        "name": "evaluation.threshold.grid_end",
+        "format_key": "help_train_sequence_evaluation_threshold_grid_end_format",
+        "meaning_key": "train_model_training_field_specs_validation_global_threshold_search_endpoint",
+        "group_key": "help_group_evaluation",
+        "type": "float",
+        "default": 1.0
+      },
+      {
+        "name": "evaluation.threshold.grid_start",
+        "format_key": "help_train_sequence_evaluation_threshold_grid_start_format",
+        "meaning_key": "train_model_training_field_specs_validation_global_threshold_search_start_point",
+        "group_key": "help_group_evaluation",
+        "type": "float",
+        "default": 0.0
+      },
+      {
+        "name": "evaluation.threshold.grid_step",
+        "format_key": "help_train_sequence_evaluation_threshold_grid_step_format",
+        "meaning_key": "train_model_training_field_specs_validation_global_threshold_search_step_size",
+        "group_key": "help_group_evaluation",
+        "type": "float",
+        "default": 0.01
+      },
+      {
+        "name": "evaluation.threshold.mode",
+        "format_key": "help_train_sequence_evaluation_threshold_mode_format",
+        "meaning_key": "config_module_multi_label_threshold_strategy",
+        "group_key": "help_group_evaluation",
+        "type": "str",
+        "default": "fixed",
+        "choices": [
+          "fixed",
+          "validation_global"
+        ]
+      },
+      {
+        "name": "evaluation.threshold.value",
+        "format_key": "help_train_sequence_evaluation_threshold_value_format",
+        "meaning_key": "config_module_fixed_global_threshold",
+        "group_key": "help_group_evaluation",
+        "type": "float",
+        "default": 0.5
+      },
+      {
+        "name": "loss.asl.clip",
+        "format_key": "help_train_sequence_loss_asl_clip_format",
+        "meaning_key": "train_model_training_field_specs_asl_negative_class_probability_truncation",
+        "group_key": "help_group_loss",
+        "type": "float",
+        "default": 0.05
+      },
+      {
+        "name": "loss.asl.disable_torch_grad_focal_loss",
+        "format_key": "help_train_sequence_loss_asl_disable_torch_grad_focal_loss_format",
+        "meaning_key": "train_model_training_field_specs_whether_stop_gradient_when_calculating_asl_focus",
+        "group_key": "help_group_loss",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "loss.asl.eps",
+        "format_key": "help_train_sequence_loss_asl_eps_format",
+        "meaning_key": "train_model_training_field_specs_asl_numeric_stability_term",
+        "group_key": "help_group_loss",
+        "type": "float",
+        "default": 1e-08
+      },
+      {
+        "name": "loss.asl.gamma_neg",
+        "format_key": "help_train_sequence_loss_asl_gamma_neg_format",
+        "meaning_key": "train_model_training_field_specs_asl_negative_class_focus_parameter",
+        "group_key": "help_group_loss",
+        "type": "float",
+        "default": 4.0
+      },
+      {
+        "name": "loss.asl.gamma_pos",
+        "format_key": "help_train_sequence_evaluation_threshold_grid_end_format",
+        "meaning_key": "train_model_training_field_specs_asl_positive_class_focus_parameter",
+        "group_key": "help_group_loss",
+        "type": "float",
+        "default": 1.0
+      },
+      {
+        "name": "loss.asl.reduction",
+        "format_key": "help_train_sequence_loss_asl_reduction_format",
+        "meaning_key": "train_model_training_field_specs_asl_reduction_method",
+        "group_key": "help_group_loss",
+        "type": "str",
+        "default": "mean",
+        "choices": [
+          "mean",
+          "sum"
+        ]
+      },
+      {
+        "name": "loss.class_weight.mode",
+        "format_key": "help_train_sequence_loss_class_weight_mode_format",
+        "meaning_key": "train_model_training_field_specs_source_single_label_class_weights",
+        "group_key": "help_group_loss",
+        "type": "str",
+        "default": "none",
+        "choices": [
+          "auto",
+          "manual"
+        ]
+      },
+      {
+        "name": "loss.class_weight.values",
+        "format_key": "help_train_sequence_loss_class_weight_values_format",
+        "meaning_key": "train_model_training_field_specs_manually_specified_single_label_class_weights",
+        "group_key": "help_group_loss",
+        "type": "JSON",
+        "default": null
+      },
+      {
+        "name": "loss.custom",
+        "format_key": "help_train_sequence_loss_custom_format",
+        "meaning_key": "config_module_customize_loss_component",
+        "group_key": "help_group_loss",
+        "type": "JSON",
+        "default": null
+      },
+      {
+        "name": "loss.landmark_diversity.absolute",
+        "format_key": "help_boolean_format",
+        "meaning_key": "train_model_training_field_specs_whether_diversity_regularization_uses_absolute_similari",
+        "group_key": "help_group_loss",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "loss.landmark_diversity.enabled",
+        "format_key": "help_boolean_format",
+        "meaning_key": "train_model_training_field_specs_whether_not_landmark_diversity_regularization_enabled",
+        "group_key": "help_group_loss",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "loss.landmark_diversity.margin",
+        "format_key": "help_train_sequence_evaluation_threshold_grid_start_format",
+        "meaning_key": "config_module_landmark_diversity_regularization_margin",
+        "group_key": "help_group_loss",
+        "type": "float",
+        "default": 0.0
+      },
+      {
+        "name": "loss.landmark_diversity.weight",
+        "format_key": "help_train_sequence_evaluation_threshold_grid_start_format",
+        "meaning_key": "config_module_landmark_diversity_regularization_weight",
+        "group_key": "help_group_loss",
+        "type": "float",
+        "default": 0.0
+      },
+      {
+        "name": "loss.pos_weight.mode",
+        "format_key": "help_train_sequence_loss_class_weight_mode_format",
+        "meaning_key": "train_model_training_field_specs_source_multi_label_positive_class_weights",
+        "group_key": "help_group_loss",
+        "type": "str",
+        "default": "none",
+        "choices": [
+          "auto",
+          "manual"
+        ]
+      },
+      {
+        "name": "loss.pos_weight.values",
+        "format_key": "help_train_sequence_loss_class_weight_values_format",
+        "meaning_key": "train_model_training_field_specs_manually_specified_multi_label_pos_weight",
+        "group_key": "help_group_loss",
+        "type": "JSON",
+        "default": null
+      },
+      {
+        "name": "loss.type",
+        "format_key": "help_train_sequence_loss_type_format",
+        "meaning_key": "config_module_loss_type_task_type_determines_allowed_values",
+        "group_key": "help_group_loss",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "model.attention.custom_activation",
+        "format_key": "help_train_sequence_loss_custom_format",
+        "meaning_key": "config_module_custom_attention_activation_file_symbol_kwargs",
+        "group_key": "help_group_model_attention",
+        "type": "JSON",
+        "default": null
+      },
+      {
+        "name": "model.attention.custom_downsample",
+        "format_key": "help_train_sequence_model_attention_custom_downsample_format",
+        "meaning_key": "config_module_attention_custom_downsample_component_list",
+        "group_key": "help_group_model_attention",
+        "type": "JSON",
+        "default": null
+      },
+      {
+        "name": "model.attention.custom_layer",
+        "format_key": "help_train_sequence_model_attention_custom_downsample_format",
+        "meaning_key": "config_module_attention_custom_layer_list",
+        "group_key": "help_group_model_attention",
+        "type": "JSON",
+        "default": null
+      },
+      {
+        "name": "model.attention.custom_lift",
+        "format_key": "help_train_sequence_loss_custom_format",
+        "meaning_key": "config_module_attention_custom_lift_component",
+        "group_key": "help_group_model_attention",
+        "type": "JSON",
+        "default": null
+      },
+      {
+        "name": "model.attention.custom_positional_encoding",
+        "format_key": "help_train_sequence_loss_custom_format",
+        "meaning_key": "config_module_attention_custom_positional_encoding_component",
+        "group_key": "help_group_model_attention",
+        "type": "JSON",
+        "default": null
+      },
+      {
+        "name": "model.attention.dim_model",
+        "format_key": "help_train_matrix__lcs_lmchunksize_format",
+        "meaning_key": "config_module_transformer_dimension",
+        "group_key": "help_group_model_attention",
+        "type": "int",
+        "default": 128
+      },
+      {
+        "name": "model.attention.evidence_reduce",
+        "format_key": "help_train_sequence_model_attention_evidence_reduce_format",
+        "meaning_key": "train_model_training_field_specs_multi_layer_evidence_aggregation",
+        "group_key": "help_group_model_attention",
+        "type": "str",
+        "default": "mean",
+        "choices": [
+          "mean",
+          "sum",
+          "max"
+        ]
+      },
+      {
+        "name": "model.attention.external_scalar.clip_quantile",
+        "format_key": "help_train_sequence_model_attention_external_scalar_clip_quantile_format",
+        "meaning_key": "train_model_training_field_specs_clipping_quantile_when_fitting_scalar_range_train",
+        "group_key": "help_group_model_attention",
+        "type": "float",
+        "default": 0.995
+      },
+      {
+        "name": "model.attention.external_scalar.encoder_type",
+        "format_key": "help_train_sequence_model_attention_external_scalar_encoder_type_format",
+        "meaning_key": "train_model_training_field_specs_external_scalar_encoder_type",
+        "group_key": "help_group_model_attention",
+        "type": "str",
+        "default": "shared_rbf",
+        "choices": [
+          "shared_linear",
+          "shared_res_mlp",
+          "shared_piecewise",
+          "shared_basis",
+          "shared_rbf"
+        ]
+      },
+      {
+        "name": "model.attention.external_scalar.hidden_dim",
+        "format_key": "help_train_sequence_model_attention_external_scalar_hidden_dim_format",
+        "meaning_key": "train_model_training_field_specs_external_scalar_encoder_hidden_dimension",
+        "group_key": "help_group_model_attention",
+        "type": "int",
+        "default": 32
+      },
+      {
+        "name": "model.attention.external_scalar.num_basis",
+        "format_key": "help_train_sequence_model_attention_external_scalar_num_basis_format",
+        "meaning_key": "train_model_training_field_specs_number_basis_functions_basis_rbf_encoding",
+        "group_key": "help_group_model_attention",
+        "type": "int",
+        "default": 16
+      },
+      {
+        "name": "model.attention.external_scalar.output_dim",
+        "format_key": "help_train_matrix__bs_batchsize_format",
+        "meaning_key": "train_model_training_field_specs_external_scalar_encoded_output_dimension",
+        "group_key": "help_group_model_attention",
+        "type": "int",
+        "default": 64
+      },
+      {
+        "name": "model.attention.external_scalar.value_max",
+        "format_key": "help_train_sequence_model_attention_external_scalar_value_max_format",
+        "meaning_key": "train_model_training_field_specs_specify_maximum_scalar_value_manually_leave_empty",
+        "group_key": "help_group_model_attention",
+        "type": "float",
+        "default": null
+      },
+      {
+        "name": "model.attention.external_scalar.value_min",
+        "format_key": "help_train_sequence_model_attention_external_scalar_value_max_format",
+        "meaning_key": "train_model_training_field_specs_specify_scalar_minimum_manually_leave_blank_fit",
+        "group_key": "help_group_model_attention",
+        "type": "float",
+        "default": null
+      },
+      {
+        "name": "model.attention.ff_dim",
+        "format_key": "help_train_sequence_model_attention_ff_dim_format",
+        "meaning_key": "config_module_feedforward_network_hides_dimension",
+        "group_key": "help_group_model_attention",
+        "type": "int",
+        "default": 512
+      },
+      {
+        "name": "model.attention.frontend",
+        "format_key": "help_train_sequence_model_attention_frontend_format",
+        "meaning_key": "config_module_attention_input_encoding_route",
+        "group_key": "help_group_model_attention",
+        "type": "str",
+        "default": "native",
+        "choices": [
+          "native",
+          "external_scalar"
+        ]
+      },
+      {
+        "name": "model.attention.lift_dim",
+        "format_key": "help_train_sequence_model_attention_lift_dim_format",
+        "meaning_key": "train_model_training_field_specs_native_bf_input_lifting_width_leave_empty",
+        "group_key": "help_group_model_attention",
+        "type": "int",
+        "default": null
+      },
+      {
+        "name": "model.attention.lift_type",
+        "format_key": "help_train_sequence_model_attention_lift_type_format",
+        "meaning_key": "train_model_training_field_specs_native_bf_input_lifting_method",
+        "group_key": "help_group_model_attention",
+        "type": "str",
+        "default": "monotonic",
+        "choices": [
+          "monotonic",
+          "linear_reshape",
+          "custom"
+        ]
+      },
+      {
+        "name": "model.attention.norm_first",
+        "format_key": "help_train_sequence_loss_asl_disable_torch_grad_focal_loss_format",
+        "meaning_key": "train_model_training_field_specs_whether_transformer_uses_pre_norm",
+        "group_key": "help_group_model_attention",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "model.attention.num_heads",
+        "format_key": "help_train_sequence_model_attention_num_heads_format",
+        "meaning_key": "config_module_number_attention_heads",
+        "group_key": "help_group_model_attention",
+        "type": "int",
+        "default": 4
+      },
+      {
+        "name": "model.attention.num_layers",
+        "format_key": "help_train_sequence_model_attention_num_layers_format",
+        "meaning_key": "config_module_number_transformer_layers",
+        "group_key": "help_group_model_attention",
+        "type": "int",
+        "default": 2
+      },
+      {
+        "name": "model.attention.patch_dilation",
+        "format_key": "help_train_sequence_model_attention_patch_dilation_format",
+        "meaning_key": "field_patch_dilation",
+        "group_key": "help_group_model_attention",
+        "type": "JSON",
+        "default": 1
+      },
+      {
+        "name": "model.attention.patch_padding",
+        "format_key": "help_train_sequence_model_attention_patch_padding_format",
+        "meaning_key": "field_patch_padding",
+        "group_key": "help_group_model_attention",
+        "type": "JSON",
+        "default": 0
+      },
+      {
+        "name": "model.attention.patch_size",
+        "format_key": "help_train_sequence_model_attention_patch_size_format",
+        "meaning_key": "train_model_training_field_specs_bchw_patch_size_enter_integer_json_list",
+        "group_key": "help_group_model_attention",
+        "type": "JSON",
+        "default": 16
+      },
+      {
+        "name": "model.attention.patch_stride",
+        "format_key": "help_train_sequence_model_attention_patch_stride_format",
+        "meaning_key": "train_model_training_field_specs_bchw_patch_step_size_leave_empty_same",
+        "group_key": "help_group_model_attention",
+        "type": "JSON",
+        "default": null
+      },
+      {
+        "name": "model.attention.pos_max_len",
+        "format_key": "help_train_sequence_model_attention_lift_dim_format",
+        "meaning_key": "train_model_training_field_specs_maximum_positional_encoding_length_leave_empty_model",
+        "group_key": "help_group_model_attention",
+        "type": "int",
+        "default": null
+      },
+      {
+        "name": "model.attention.positional_encoding",
+        "format_key": "help_train_sequence_model_attention_positional_encoding_format",
+        "meaning_key": "train_model_training_field_specs_attention_position_encoding",
+        "group_key": "help_group_model_attention",
+        "type": "str",
+        "default": "sinusoidal",
+        "choices": [
+          "none",
+          "sinusoidal",
+          "learnable",
+          "custom"
+        ]
+      },
+      {
+        "name": "model.attention.readout",
+        "format_key": "help_train_sequence_model_attention_readout_format",
+        "meaning_key": "field_attention_readout",
+        "group_key": "help_group_model_attention",
+        "type": "str",
+        "default": "pool",
+        "choices": [
+          "pool",
+          "reassign"
+        ]
+      },
+      {
+        "name": "model.attention.scale_balanced",
+        "format_key": "help_train_sequence_loss_asl_disable_torch_grad_focal_loss_format",
+        "meaning_key": "train_model_training_field_specs_whether_reassign_readout_applies_scale_balancing",
+        "group_key": "help_group_model_attention",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "model.attention.share_landmark_head",
+        "format_key": "help_train_sequence_loss_asl_disable_torch_grad_focal_loss_format",
+        "meaning_key": "train_model_training_field_specs_whether_attention_layers_share_landmark_head",
+        "group_key": "help_group_model_attention",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "model.attention.use_all_layers",
+        "format_key": "help_boolean_format",
+        "meaning_key": "train_model_training_field_specs_whether_summarize_output_all_attention_layers",
+        "group_key": "help_group_model_attention",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "model.cnn.channels",
+        "format_key": "help_train_sequence_model_cnn_channels_format",
+        "meaning_key": "config_module_number_channels_each_stage_cnn_list_length",
+        "group_key": "help_group_model_cnn",
+        "type": "JSON",
+        "default": [
+          64,
+          128,
+          256
+        ]
+      },
+      {
+        "name": "model.cnn.custom_activation",
+        "format_key": "help_train_sequence_loss_custom_format",
+        "meaning_key": "config_module_custom_cnn_activation_file_symbol_kwargs",
+        "group_key": "help_group_model_cnn",
+        "type": "JSON",
+        "default": null
+      },
+      {
+        "name": "model.cnn.custom_downsample",
+        "format_key": "help_train_sequence_model_attention_custom_downsample_format",
+        "meaning_key": "config_module_cnn_custom_downsample_component_list",
+        "group_key": "help_group_model_cnn",
+        "type": "JSON",
+        "default": null
+      },
+      {
+        "name": "model.cnn.custom_lift",
+        "format_key": "help_train_sequence_loss_custom_format",
+        "meaning_key": "config_module_cnn_custom_lift_component",
+        "group_key": "help_group_model_cnn",
+        "type": "JSON",
+        "default": null
+      },
+      {
+        "name": "model.cnn.custom_positional_encoding",
+        "format_key": "help_train_sequence_loss_custom_format",
+        "meaning_key": "config_module_cnn_custom_positional_encoding_component",
+        "group_key": "help_group_model_cnn",
+        "type": "JSON",
+        "default": null
+      },
+      {
+        "name": "model.cnn.custom_stage",
+        "format_key": "help_train_sequence_model_attention_custom_downsample_format",
+        "meaning_key": "config_module_cnn_custom_stage_component_list",
+        "group_key": "help_group_model_cnn",
+        "type": "JSON",
+        "default": null
+      },
+      {
+        "name": "model.cnn.custom_upsample",
+        "format_key": "help_train_sequence_model_attention_custom_downsample_format",
+        "meaning_key": "config_module_cnn_custom_upsample_component_list",
+        "group_key": "help_group_model_cnn",
+        "type": "JSON",
+        "default": null
+      },
+      {
+        "name": "model.cnn.evidence_reduce",
+        "format_key": "help_train_sequence_model_attention_evidence_reduce_format",
+        "meaning_key": "train_model_training_field_specs_multiscale_evidence_aggregation",
+        "group_key": "help_group_model_cnn",
+        "type": "str",
+        "default": "mean",
+        "choices": [
+          "mean",
+          "sum",
+          "max"
+        ]
+      },
+      {
+        "name": "model.cnn.kernel_sizes",
+        "format_key": "help_train_sequence_model_cnn_kernel_sizes_format",
+        "meaning_key": "config_module_odd_kernel_size_each_cnn_stage_list",
+        "group_key": "help_group_model_cnn",
+        "type": "JSON",
+        "default": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "model.cnn.lift_dim",
+        "format_key": "help_train_sequence_model_attention_lift_dim_format",
+        "meaning_key": "train_model_training_field_specs_bf_input_lifting_width_leave_empty_model",
+        "group_key": "help_group_model_cnn",
+        "type": "int",
+        "default": null
+      },
+      {
+        "name": "model.cnn.lift_type",
+        "format_key": "help_train_sequence_model_attention_lift_type_format",
+        "meaning_key": "train_model_training_field_specs_bf_input_lifting_method",
+        "group_key": "help_group_model_cnn",
+        "type": "str",
+        "default": "monotonic",
+        "choices": [
+          "monotonic",
+          "linear_reshape",
+          "custom"
+        ]
+      },
+      {
+        "name": "model.cnn.norm",
+        "format_key": "help_train_sequence_model_cnn_norm_format",
+        "meaning_key": "train_model_training_field_specs_cnn_stage_normalization",
+        "group_key": "help_group_model_cnn",
+        "type": "str",
+        "default": "none",
+        "choices": [
+          "none",
+          "batch"
+        ]
+      },
+      {
+        "name": "model.cnn.pos_max_len",
+        "format_key": "help_train_sequence_model_attention_lift_dim_format",
+        "meaning_key": "train_model_training_field_specs_maximum_positional_encoding_length_leave_empty_model",
+        "group_key": "help_group_model_cnn",
+        "type": "int",
+        "default": null
+      },
+      {
+        "name": "model.cnn.positional_encoding",
+        "format_key": "help_train_sequence_model_cnn_positional_encoding_format",
+        "meaning_key": "train_model_training_field_specs_cnn_position_encoding",
+        "group_key": "help_group_model_cnn",
+        "type": "str",
+        "default": "none",
+        "choices": [
+          "none",
+          "sinusoidal",
+          "learnable",
+          "custom"
+        ]
+      },
+      {
+        "name": "model.cnn.readout",
+        "format_key": "help_train_sequence_model_cnn_readout_format",
+        "meaning_key": "field_cnn_readout",
+        "group_key": "help_group_model_cnn",
+        "type": "str",
+        "default": "reassign",
+        "choices": [
+          "pool",
+          "reassign"
+        ]
+      },
+      {
+        "name": "model.cnn.scale_balanced",
+        "format_key": "help_train_sequence_loss_asl_disable_torch_grad_focal_loss_format",
+        "meaning_key": "train_model_training_field_specs_whether_reassign_readout_applies_scale_balancing",
+        "group_key": "help_group_model_cnn",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "model.cnn.share_landmark_head",
+        "format_key": "help_train_sequence_loss_asl_disable_torch_grad_focal_loss_format",
+        "meaning_key": "train_model_training_field_specs_whether_cnn_scales_share_landmark_head",
+        "group_key": "help_group_model_cnn",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "model.cnn.strides",
+        "format_key": "help_train_sequence_model_cnn_strides_format",
+        "meaning_key": "config_module_positive_integer_stride_each_cnn_stage_list",
+        "group_key": "help_group_model_cnn",
+        "type": "JSON",
+        "default": [
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "name": "model.common.activation",
+        "format_key": "help_train_sequence_model_common_activation_format",
+        "meaning_key": "config_module_landmark_response_activation",
+        "group_key": "help_group_model",
+        "type": "str",
+        "default": "softmax",
+        "choices": [
+          "identity",
+          "sigmoid",
+          "softmax",
+          "topk",
+          "topk_softmax",
+          "custom"
+        ]
+      },
+      {
+        "name": "model.common.activation_dim",
+        "format_key": "help_train_sequence_model_common_activation_dim_format",
+        "meaning_key": "train_model_training_field_specs_landmark_activation_normalization_dimension",
+        "group_key": "help_group_model",
+        "type": "str",
+        "default": "LM",
+        "choices": [
+          "LM",
+          "L"
+        ]
+      },
+      {
+        "name": "model.common.dropout",
+        "format_key": "help_train_sequence_evaluation_threshold_grid_start_format",
+        "meaning_key": "train_model_training_field_specs_landmark_layer_dropout_probability",
+        "group_key": "help_group_model",
+        "type": "float",
+        "default": 0.0
+      },
+      {
+        "name": "model.common.kernel",
+        "format_key": "help_train_sequence_model_common_kernel_format",
+        "meaning_key": "config_module_landmark_kernel_built_options_rbf_l2_cosine",
+        "group_key": "help_group_model",
+        "type": "JSON",
+        "default": null,
+        "choices": [
+          "rbf",
+          "l2",
+          "cosine",
+          "dot",
+          "poly",
+          "custom"
+        ]
+      },
+      {
+        "name": "model.common.lm_dim",
+        "format_key": "help_train_matrix__lcs_lmchunksize_format",
+        "meaning_key": "config_module_hierarchical_model_landmark_input_dimension",
+        "group_key": "help_group_model",
+        "type": "int",
+        "default": 128
+      },
+      {
+        "name": "model.common.lm_num",
+        "format_key": "help_train_sequence_model_attention_external_scalar_hidden_dim_format",
+        "meaning_key": "config_module_number_landmarks",
+        "group_key": "help_group_model",
+        "type": "int",
+        "default": 32
+      },
+      {
+        "name": "model.common.pool",
+        "format_key": "help_train_sequence_model_attention_evidence_reduce_format",
+        "meaning_key": "train_model_training_field_specs_landmark_pooling_method",
+        "group_key": "help_group_model",
+        "type": "str",
+        "default": "mean",
+        "choices": [
+          "mean",
+          "sum",
+          "max"
+        ]
+      },
+      {
+        "name": "model.common.top_k",
+        "format_key": "help_train_sequence_model_attention_lift_dim_format",
+        "meaning_key": "train_model_training_field_specs_number_landmarks_retained_by_topk_topk_softmax",
+        "group_key": "help_group_model",
+        "type": "int",
+        "default": null
+      },
+      {
+        "name": "model.common.use_w",
+        "format_key": "help_train_sequence_loss_asl_disable_torch_grad_focal_loss_format",
+        "meaning_key": "train_model_training_field_specs_whether_learnable_weight_w_enabled_landmark_similarity",
+        "group_key": "help_group_model",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "model.common.w_per_feature",
+        "format_key": "help_train_sequence_loss_asl_disable_torch_grad_focal_loss_format",
+        "meaning_key": "train_model_training_field_specs_when_w_enabled_whether_learn_one_weight",
+        "group_key": "help_group_model",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "model.direct_landmark.custom_activation",
+        "format_key": "help_train_sequence_loss_custom_format",
+        "meaning_key": "config_module_custom_direct_landmark_activation",
+        "group_key": "help_group_model_direct",
+        "type": "JSON",
+        "default": null
+      },
+      {
+        "name": "model.direct_landmark.custom_kernel",
+        "format_key": "help_train_sequence_loss_custom_format",
+        "meaning_key": "config_module_direct_landmark_custom_kernel",
+        "group_key": "help_group_model_direct",
+        "type": "JSON",
+        "default": null
+      },
+      {
+        "name": "model.direct_landmark.eps",
+        "format_key": "help_train_sequence_loss_asl_eps_format",
+        "meaning_key": "train_model_training_field_specs_direct_landmark_numeric_stability_term",
+        "group_key": "help_group_model_direct",
+        "type": "float",
+        "default": 1e-08
+      },
+      {
+        "name": "model.direct_landmark.kernel_parameters",
+        "format_key": "help_train_sequence_model_direct_landmark_kernel_parameters_format",
+        "meaning_key": "config_module_direct_landmark_kernelpara_dictionary",
+        "group_key": "help_group_model_direct",
+        "type": "JSON",
+        "default": {}
+      },
+      {
+        "name": "model.direct_landmark.w_init",
+        "format_key": "help_train_sequence_evaluation_threshold_grid_end_format",
+        "meaning_key": "train_model_training_field_specs_initial_value_direct_landmark_weight_w",
+        "group_key": "help_group_model_direct",
+        "type": "float",
+        "default": 1.0
+      },
+      {
+        "name": "model.type",
+        "format_key": "help_train_sequence_model_type_format",
+        "meaning_key": "config_module_model_type_2",
+        "group_key": "help_group_model",
+        "type": "str",
+        "default": null,
+        "choices": [
+          "cnn",
+          "attention",
+          "landmark3d",
+          "landmark4d"
+        ]
+      },
+      {
+        "name": "optimizer.amsgrad",
+        "format_key": "help_boolean_format",
+        "meaning_key": "train_model_training_field_specs_whether_adam_adamw_has_amsgrad_enabled",
+        "group_key": "help_group_optimizer",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "optimizer.betas",
+        "format_key": "help_train_sequence_optimizer_betas_format",
+        "meaning_key": "train_model_training_field_specs_two_beta_parameters_adam_adamw",
+        "group_key": "help_group_optimizer",
+        "type": "JSON",
+        "default": [
+          0.9,
+          0.999
+        ]
+      },
+      {
+        "name": "optimizer.custom",
+        "format_key": "help_train_sequence_loss_custom_format",
+        "meaning_key": "config_module_customize_optimizer_class",
+        "group_key": "help_group_optimizer",
+        "type": "JSON",
+        "default": null
+      },
+      {
+        "name": "optimizer.eps",
+        "format_key": "help_train_sequence_loss_asl_eps_format",
+        "meaning_key": "train_model_training_field_specs_optimizer_numeric_stability_term",
+        "group_key": "help_group_optimizer",
+        "type": "float",
+        "default": 1e-08
+      },
+      {
+        "name": "optimizer.exclude_bias_norm_from_weight_decay",
+        "format_key": "help_boolean_format",
+        "meaning_key": "train_model_training_field_specs_whether_exclude_weight_decay_bias_normalization_paramet",
+        "group_key": "help_group_optimizer",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "optimizer.lr",
+        "format_key": "help_train_sequence_optimizer_lr_format",
+        "meaning_key": "config_module_learning_rate",
+        "group_key": "help_group_optimizer",
+        "type": "float",
+        "default": 0.001
+      },
+      {
+        "name": "optimizer.momentum",
+        "format_key": "help_train_sequence_optimizer_momentum_format",
+        "meaning_key": "train_model_training_field_specs_sgd_rmsprop_momentum",
+        "group_key": "help_group_optimizer",
+        "type": "float",
+        "default": 0.9
+      },
+      {
+        "name": "optimizer.parameter_groups",
+        "format_key": "help_train_sequence_optimizer_parameter_groups_format",
+        "meaning_key": "train_model_training_field_specs_optional_parameter_groups_each_group_uses_prefixes",
+        "group_key": "help_group_optimizer",
+        "type": "JSON",
+        "default": []
+      },
+      {
+        "name": "optimizer.type",
+        "format_key": "help_train_sequence_optimizer_type_format",
+        "meaning_key": "config_module_optimizer_type",
+        "group_key": "help_group_optimizer",
+        "type": "str",
+        "default": "AdamW",
+        "choices": [
+          "AdamW",
+          "Adam",
+          "SGD",
+          "RMSprop",
+          "Adagrad",
+          "custom"
+        ]
+      },
+      {
+        "name": "optimizer.weight_decay",
+        "format_key": "help_train_sequence_evaluation_threshold_grid_start_format",
+        "meaning_key": "config_module_weight_decay",
+        "group_key": "help_group_optimizer",
+        "type": "float",
+        "default": 0.0
+      },
+      {
+        "name": "output.checkpoint_epochs",
+        "format_key": "help_train_sequence_output_checkpoint_epochs_format",
+        "meaning_key": "train_model_training_field_specs_epochs_at_which_save_additional_checkpoints",
+        "group_key": "help_group_checkpoints",
+        "type": "JSON",
+        "default": []
+      },
+      {
+        "name": "output.checkpoint_interval",
+        "format_key": "help_train_matrix__keeplastprocesscheckpoints_format",
+        "meaning_key": "config_module_intermediate_checkpoint_interval_0_disables_interval_ba",
+        "group_key": "help_group_checkpoints",
+        "type": "int",
+        "default": 0
+      },
+      {
+        "name": "output.keep_last_process_checkpoints",
+        "format_key": "help_train_matrix__keeplastprocesscheckpoints_format",
+        "meaning_key": "train_model_training_field_specs_maximum_number_recent_process_checkpoints_keep_0",
+        "group_key": "help_group_checkpoints",
+        "type": "int",
+        "default": 0
+      },
+      {
+        "name": "output.save_process_checkpoints",
+        "format_key": "help_boolean_format",
+        "meaning_key": "config_module_save_additional_intermediate_checkpoints",
+        "group_key": "help_group_checkpoints",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "paths.output_dir",
+        "format_key": "help_train_sequence_paths_output_dir_format",
+        "meaning_key": "config_module_final_directory_task",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null,
+        "derived_default_key": "path_default_sequence_model"
+      },
+      {
+        "name": "runtime.compile.backend",
+        "format_key": "help_train_sequence_runtime_compile_backend_format",
+        "meaning_key": "train_model_training_field_specs_torch_compile_backend",
+        "group_key": "help_group_runtime",
+        "type": "str",
+        "default": "inductor"
+      },
+      {
+        "name": "runtime.compile.compile_mode",
+        "format_key": "help_train_sequence_runtime_compile_compile_mode_format",
+        "meaning_key": "train_model_training_field_specs_torch_compile_optimization_mode",
+        "group_key": "help_group_runtime",
+        "type": "str",
+        "default": "default",
+        "choices": [
+          "default",
+          "reduce-overhead",
+          "max-autotune"
+        ]
+      },
+      {
+        "name": "runtime.compile.dynamic",
+        "format_key": "help_boolean_format",
+        "meaning_key": "train_model_training_field_specs_whether_torch_compile_supports_dynamic_shapes",
+        "group_key": "help_group_runtime",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "runtime.compile.fullgraph",
+        "format_key": "help_boolean_format",
+        "meaning_key": "train_model_training_field_specs_whether_torch_compile_requires_full_graph_capture",
+        "group_key": "help_group_runtime",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "runtime.compile.mode",
+        "format_key": "help_train_sequence_runtime_compile_mode_format",
+        "meaning_key": "config_module_torch_compile_auto_attempts_compilation_off_disables",
+        "group_key": "help_group_runtime",
+        "type": "str",
+        "default": "auto",
+        "choices": [
+          "auto",
+          "off"
+        ]
+      },
+      {
+        "name": "runtime.device",
+        "format_key": "help_train_matrix__dv_device_format",
+        "meaning_key": "config_module_auto_cpu_single_device_such_as_cuda",
+        "group_key": "help_group_runtime",
+        "type": "str",
+        "default": "auto"
+      },
+      {
+        "name": "runtime.linux_cache.enabled",
+        "format_key": "help_boolean_format",
+        "meaning_key": "train_model_training_field_specs_whether_use_linux_dev_shm_temporary_cache",
+        "group_key": "help_group_runtime",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "runtime.linux_cache.flush_every_model_saves",
+        "format_key": "help_train_matrix__gas_gradaccumsteps_format",
+        "meaning_key": "config_module_synchronize_linux_cache_disk_every_number_times",
+        "group_key": "help_group_runtime",
+        "type": "int",
+        "default": 1
+      },
+      {
+        "name": "runtime.linux_cache.min_free_gb",
+        "format_key": "help_train_sequence_evaluation_threshold_grid_end_format",
+        "meaning_key": "train_model_training_field_specs_minimum_free_space_gb_reserve_dev_shm",
+        "group_key": "help_group_runtime",
+        "type": "float",
+        "default": 1.0
+      },
+      {
+        "name": "runtime.linux_cache.min_free_ratio",
+        "format_key": "help_train_sequence_runtime_linux_cache_min_free_ratio_format",
+        "meaning_key": "train_model_training_field_specs_minimum_free_space_ratio_reserve_dev_shm",
+        "group_key": "help_group_runtime",
+        "type": "float",
+        "default": 0.15
+      },
+      {
+        "name": "runtime.num_workers",
+        "format_key": "help_train_matrix__keeplastprocesscheckpoints_format",
+        "meaning_key": "config_module_number_dataloader_workers",
+        "group_key": "help_group_runtime",
+        "type": "int",
+        "default": 0
+      },
+      {
+        "name": "runtime.persistent_workers",
+        "format_key": "help_boolean_format",
+        "meaning_key": "train_model_training_field_specs_whether_dataloader_workers_persist_across_epochs",
+        "group_key": "help_group_runtime",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "runtime.pin_memory",
+        "format_key": "help_train_sequence_loss_asl_disable_torch_grad_focal_loss_format",
+        "meaning_key": "train_model_training_field_specs_whether_dataloader_has_pinned_memory_enabled",
+        "group_key": "help_group_runtime",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "runtime.precision",
+        "format_key": "help_train_sequence_runtime_precision_format",
+        "meaning_key": "config_module_precision_strategy",
+        "group_key": "help_group_runtime",
+        "type": "str",
+        "default": "amp_fp16",
+        "choices": [
+          "amp_fp16",
+          "tf32",
+          "fp32"
+        ]
+      },
+      {
+        "name": "runtime.prefetch_factor",
+        "format_key": "help_train_sequence_model_attention_num_layers_format",
+        "meaning_key": "train_model_training_field_specs_number_prefetch_batches_per_dataloader_worker",
+        "group_key": "help_group_runtime",
+        "type": "int",
+        "default": 2
+      },
+      {
+        "name": "scheduler.custom",
+        "format_key": "help_train_sequence_loss_custom_format",
+        "meaning_key": "config_module_customize_scheduler_class",
+        "group_key": "help_group_scheduler",
+        "type": "JSON",
+        "default": null
+      },
+      {
+        "name": "scheduler.eta_min",
+        "format_key": "help_train_sequence_evaluation_threshold_grid_start_format",
+        "meaning_key": "train_model_training_field_specs_cosineannealinglr_minimum_learning_rate",
+        "group_key": "help_group_scheduler",
+        "type": "float",
+        "default": 0.0
+      },
+      {
+        "name": "scheduler.factor",
+        "format_key": "help_train_sequence_scheduler_factor_format",
+        "meaning_key": "train_model_training_field_specs_reducelronplateau_learning_rate_multiplier",
+        "group_key": "help_group_scheduler",
+        "type": "float",
+        "default": 0.1
+      },
+      {
+        "name": "scheduler.gamma",
+        "format_key": "help_train_sequence_scheduler_factor_format",
+        "meaning_key": "train_model_training_field_specs_scheduler_learning_rate_multiplier",
+        "group_key": "help_group_scheduler",
+        "type": "float",
+        "default": 0.1
+      },
+      {
+        "name": "scheduler.milestones",
+        "format_key": "help_train_sequence_scheduler_milestones_format",
+        "meaning_key": "train_model_training_field_specs_multisteplr_decay_epoch_list",
+        "group_key": "help_group_scheduler",
+        "type": "JSON",
+        "default": []
+      },
+      {
+        "name": "scheduler.monitor",
+        "format_key": "help_train_sequence_scheduler_monitor_format",
+        "meaning_key": "train_model_training_field_specs_validation_metrics_monitored_by_reducelronplateau",
+        "group_key": "help_group_scheduler",
+        "type": "str",
+        "default": "validation.loss"
+      },
+      {
+        "name": "scheduler.patience",
+        "format_key": "help_train_sequence_scheduler_patience_format",
+        "meaning_key": "train_model_training_field_specs_reducelronplateau_patience_epochs",
+        "group_key": "help_group_scheduler",
+        "type": "int",
+        "default": 10
+      },
+      {
+        "name": "scheduler.step_size",
+        "format_key": "help_train_sequence_scheduler_patience_format",
+        "meaning_key": "train_model_training_field_specs_steplr_learning_rate_decay_interval",
+        "group_key": "help_group_scheduler",
+        "type": "int",
+        "default": 10
+      },
+      {
+        "name": "scheduler.t_max",
+        "format_key": "help_train_sequence_model_attention_lift_dim_format",
+        "meaning_key": "train_model_training_field_specs_cosineannealinglr_period_use_maximum_epochs_when_left",
+        "group_key": "help_group_scheduler",
+        "type": "int",
+        "default": null
+      },
+      {
+        "name": "scheduler.type",
+        "format_key": "help_train_sequence_scheduler_type_format",
+        "meaning_key": "config_module_scheduler_type",
+        "group_key": "help_group_scheduler",
+        "type": "str",
+        "default": "none",
+        "choices": [
+          "none",
+          "StepLR",
+          "MultiStepLR",
+          "CosineAnnealingLR",
+          "ReduceLROnPlateau",
+          "ExponentialLR",
+          "custom"
+        ]
+      },
+      {
+        "name": "task.type",
+        "format_key": "help_train_sequence_task_type_format",
+        "meaning_key": "config_module_task_type_2",
+        "group_key": "help_group_training",
+        "type": "str",
+        "default": null,
+        "choices": [
+          "single_label",
+          "multi_label"
+        ]
+      },
+      {
+        "name": "training.checkpoint_selection.rules",
+        "format_key": "help_train_sequence_training_checkpoint_selection_rules_format",
+        "meaning_key": "config_module_validation_only_best_checkpoint_selection_rules_only",
+        "group_key": "help_group_training",
+        "type": "JSON",
+        "default": [
+          {
+            "metric": "loss",
+            "mode": "min",
+            "tolerance": 0.0
+          }
+        ]
+      },
+      {
+        "name": "training.early_stopping.enabled",
+        "format_key": "help_train_sequence_loss_asl_disable_torch_grad_focal_loss_format",
+        "meaning_key": "train_model_training_field_specs_whether_early_stop_enabled",
+        "group_key": "help_group_training",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "training.early_stopping.min_delta",
+        "format_key": "help_train_sequence_evaluation_threshold_grid_start_format",
+        "meaning_key": "train_model_training_field_specs_early_stop_determines_minimum_change_required_improveme",
+        "group_key": "help_group_training",
+        "type": "float",
+        "default": 0.0
+      },
+      {
+        "name": "training.early_stopping.patience",
+        "format_key": "help_train_sequence_training_early_stopping_patience_format",
+        "meaning_key": "config_module_early_stop_waiting_epoch_number_0_means",
+        "group_key": "help_group_training",
+        "type": "int",
+        "default": 200
+      },
+      {
+        "name": "training.epochs",
+        "format_key": "help_train_matrix__st_earlystopthres_format",
+        "meaning_key": "config_module_maximum_epoch_must_set_explicitly",
+        "group_key": "help_group_training",
+        "type": "int",
+        "default": 500
+      },
+      {
+        "name": "training.gradient_accumulation_steps",
+        "format_key": "help_train_matrix__gas_gradaccumsteps_format",
+        "meaning_key": "config_module_cumulative_step_count_gradient",
+        "group_key": "help_group_training",
+        "type": "int",
+        "default": 1
+      },
+      {
+        "name": "training.gradient_clip_norm",
+        "format_key": "help_train_sequence_training_gradient_clip_norm_format",
+        "meaning_key": "train_model_training_field_specs_gradient_clipping_norm_leave_empty_disable",
+        "group_key": "help_group_training",
+        "type": "float",
+        "default": 1.0
+      },
+      {
+        "name": "training.physical_batch_size",
+        "format_key": "help_train_sequence_model_attention_external_scalar_hidden_dim_format",
+        "meaning_key": "config_module_single_device_physical_batch",
+        "group_key": "help_group_training",
+        "type": "int",
+        "default": 32
+      },
+      {
+        "name": "training.seed",
+        "format_key": "help_train_matrix__seed_format",
+        "meaning_key": "config_module_global_random_seed",
+        "group_key": "help_group_training",
+        "type": "int",
+        "default": 42
+      },
+      {
+        "name": "visualization.correct_count",
+        "format_key": "help_train_matrix__gas_gradaccumsteps_format",
+        "meaning_key": "config_module_visualization_correct_count",
+        "group_key": "help_group_visual_samples",
+        "type": "int",
+        "default": 1
+      },
+      {
+        "name": "visualization.draw_frame_label",
+        "format_key": "help_boolean_format",
+        "meaning_key": "config_module_visualization_frame_label",
+        "group_key": "help_group_visual_video",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "visualization.enabled",
+        "format_key": "help_boolean_format",
+        "meaning_key": "config_module_visualization_enabled",
+        "group_key": "help_group_visualization",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "visualization.auto_layout",
+        "format_key": "help_boolean_format",
+        "meaning_key": "config_module_visualization_auto_layout",
+        "group_key": "help_group_visual_style",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "visualization.ffmpeg_path",
+        "format_key": "help_train_sequence_visualization_ffmpeg_path_format",
+        "meaning_key": "config_module_visualization_ffmpeg_path",
+        "group_key": "help_group_visual_video",
+        "type": "str",
+        "default": "ffmpeg"
+      },
+      {
+        "name": "visualization.full_heatmap_max_tokens",
+        "format_key": "help_train_sequence_visualization_full_heatmap_max_tokens_format",
+        "meaning_key": "config_module_visualization_heatmap_tokens",
+        "group_key": "help_group_visualization",
+        "type": "int",
+        "default": 256
+      },
+      {
+        "name": "visualization.gif_loop",
+        "format_key": "help_train_matrix__keeplastprocesscheckpoints_format",
+        "meaning_key": "config_module_visualization_gif_loop",
+        "group_key": "help_group_visual_video",
+        "type": "int",
+        "default": 0
+      },
+      {
+        "name": "visualization.include_epoch0",
+        "format_key": "help_train_sequence_loss_asl_disable_torch_grad_focal_loss_format",
+        "meaning_key": "config_module_visualization_include_epoch0",
+        "group_key": "help_group_visualization",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "visualization.incorrect_count",
+        "format_key": "help_train_matrix__gas_gradaccumsteps_format",
+        "meaning_key": "config_module_visualization_incorrect_count",
+        "group_key": "help_group_visual_samples",
+        "type": "int",
+        "default": 1
+      },
+      {
+        "name": "visualization.keep_replay_checkpoints",
+        "format_key": "help_train_sequence_loss_asl_disable_torch_grad_focal_loss_format",
+        "meaning_key": "config_module_visualization_keep_replay",
+        "group_key": "help_group_visualization",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "visualization.logit_candidate_filter",
+        "format_key": "help_train_sequence_visualization_logit_candidate_filter_format",
+        "meaning_key": "config_module_visualization_logit_filter",
+        "group_key": "help_group_visual_samples",
+        "type": "str",
+        "default": "correct_class",
+        "choices": [
+          "all",
+          "correct_class",
+          "correct_per_class"
+        ]
+      },
+      {
+        "name": "visualization.logit_filter_class",
+        "format_key": "help_train_matrix__keeplastprocesscheckpoints_format",
+        "meaning_key": "config_module_visualization_logit_class",
+        "group_key": "help_group_visual_samples",
+        "type": "int",
+        "default": 0
+      },
+      {
+        "name": "visualization.logit_large_count",
+        "format_key": "help_train_matrix__gas_gradaccumsteps_format",
+        "meaning_key": "config_module_visualization_logit_large",
+        "group_key": "help_group_visual_samples",
+        "type": "int",
+        "default": 1
+      },
+      {
+        "name": "visualization.logit_small_count",
+        "format_key": "help_train_matrix__gas_gradaccumsteps_format",
+        "meaning_key": "config_module_visualization_logit_small",
+        "group_key": "help_group_visual_samples",
+        "type": "int",
+        "default": 1
+      },
+      {
+        "name": "visualization.max_landmarks_to_plot",
+        "format_key": "help_train_sequence_model_attention_external_scalar_hidden_dim_format",
+        "meaning_key": "config_module_visualization_max_landmarks",
+        "group_key": "help_group_visualization",
+        "type": "int",
+        "default": 32
+      },
+      {
+        "name": "visualization.overlay_alpha",
+        "format_key": "help_train_sequence_evaluation_threshold_value_format",
+        "meaning_key": "config_module_visualization_overlay_alpha",
+        "group_key": "help_group_visual_style",
+        "type": "float",
+        "default": 0.5
+      },
+      {
+        "name": "visualization.overlay_alphas",
+        "format_key": "help_train_sequence_visualization_overlay_alphas_format",
+        "meaning_key": "config_module_visualization_overlay_alphas",
+        "group_key": "help_group_visual_style",
+        "type": "JSON",
+        "default": [
+          0.5,
+          0.3
+        ]
+      },
+      {
+        "name": "visualization.replay_interval",
+        "format_key": "help_train_sequence_scheduler_patience_format",
+        "meaning_key": "config_module_visualization_replay_interval",
+        "group_key": "help_group_visualization",
+        "type": "int",
+        "default": 10
+      },
+      {
+        "name": "visualization.roi_agreement",
+        "format_key": "help_train_sequence_visualization_roi_agreement_format",
+        "meaning_key": "config_module_visualization_roi_agreement",
+        "group_key": "help_group_visual_style",
+        "type": "str",
+        "default": "continuous",
+        "choices": [
+          "continuous",
+          "none"
+        ]
+      },
+      {
+        "name": "visualization.roi_direction_reduce",
+        "format_key": "help_train_sequence_visualization_roi_direction_reduce_format",
+        "meaning_key": "config_module_visualization_roi_direction",
+        "group_key": "help_group_visual_style",
+        "type": "str",
+        "default": "mean",
+        "choices": [
+          "mean",
+          "median"
+        ]
+      },
+      {
+        "name": "visualization.roi_eps",
+        "format_key": "help_train_sequence_visualization_roi_eps_format",
+        "meaning_key": "config_module_visualization_roi_eps",
+        "group_key": "help_group_visual_style",
+        "type": "float",
+        "default": 1e-06
+      },
+      {
+        "name": "visualization.roi_min_strength",
+        "format_key": "help_train_sequence_runtime_linux_cache_min_free_ratio_format",
+        "meaning_key": "config_module_visualization_roi_min_strength",
+        "group_key": "help_group_visual_style",
+        "type": "float",
+        "default": 0.15
+      },
+      {
+        "name": "visualization.roi_normalization",
+        "format_key": "help_train_sequence_visualization_roi_normalization_format",
+        "meaning_key": "config_module_visualization_roi_normalization",
+        "group_key": "help_group_visual_style",
+        "type": "str",
+        "default": "robust_maxabs",
+        "choices": [
+          "robust_maxabs",
+          "maxabs",
+          "rms",
+          "none"
+        ]
+      },
+      {
+        "name": "visualization.roi_percentile",
+        "format_key": "help_train_sequence_visualization_roi_percentile_format",
+        "meaning_key": "config_module_visualization_roi_percentile",
+        "group_key": "help_group_visual_style",
+        "type": "float",
+        "default": 80.0
+      },
+      {
+        "name": "visualization.roi_quantile",
+        "format_key": "help_train_sequence_visualization_roi_quantile_format",
+        "meaning_key": "config_module_visualization_roi_quantile",
+        "group_key": "help_group_visual_style",
+        "type": "float",
+        "default": 0.95
+      },
+      {
+        "name": "visualization.roi_strength_reduce",
+        "format_key": "help_train_sequence_visualization_roi_strength_reduce_format",
+        "meaning_key": "config_module_visualization_roi_strength",
+        "group_key": "help_group_visual_style",
+        "type": "str",
+        "default": "geomean",
+        "choices": [
+          "geomean",
+          "mean",
+          "min"
+        ]
+      },
+      {
+        "name": "visualization.sample_indices",
+        "format_key": "help_train_sequence_visualization_sample_indices_format",
+        "meaning_key": "config_module_visualization_sample_indices",
+        "group_key": "help_group_visual_samples",
+        "type": "JSON",
+        "default": [
+          0
+        ]
+      },
+      {
+        "name": "visualization.sample_mode",
+        "format_key": "help_train_sequence_visualization_sample_mode_format",
+        "meaning_key": "config_module_visualization_sample_mode",
+        "group_key": "help_group_visual_samples",
+        "type": "str",
+        "default": "indices",
+        "choices": [
+          "indices",
+          "correct",
+          "incorrect",
+          "both",
+          "logit_extremes"
+        ]
+      },
+      {
+        "name": "visualization.save_best",
+        "format_key": "help_train_sequence_loss_asl_disable_torch_grad_focal_loss_format",
+        "meaning_key": "config_module_visualization_save_best",
+        "group_key": "help_group_visualization",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "visualization.score_types",
+        "format_key": "help_train_sequence_visualization_score_types_format",
+        "meaning_key": "config_module_visualization_score_types",
+        "group_key": "help_group_visualization",
+        "type": "JSON",
+        "default": [
+          "response",
+          "dist"
+        ]
+      },
+      {
+        "name": "visualization.show_delta_panel",
+        "format_key": "help_boolean_format",
+        "meaning_key": "config_module_visualization_show_delta",
+        "group_key": "help_group_visual_style",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "visualization.split",
+        "format_key": "help_train_sequence_visualization_split_format",
+        "meaning_key": "config_module_visualization_split",
+        "group_key": "help_group_visual_samples",
+        "type": "str",
+        "default": "val",
+        "choices": [
+          "train",
+          "val",
+          "test",
+          "all"
+        ]
+      },
+      {
+        "name": "visualization.style_template",
+        "format_key": "help_train_sequence_visualization_style_template_format",
+        "meaning_key": "config_module_visualization_style_template",
+        "group_key": "help_group_visual_style",
+        "type": "str",
+        "default": "paper_balanced",
+        "choices": [
+          "paper_compact",
+          "paper_balanced",
+          "presentation_wide",
+          "debug_dense"
+        ]
+      },
+      {
+        "name": "visualization.target_class",
+        "format_key": "help_train_matrix__keeplastprocesscheckpoints_format",
+        "meaning_key": "config_module_visualization_target_class",
+        "group_key": "help_group_visual_samples",
+        "type": "int",
+        "default": 0
+      },
+      {
+        "name": "visualization.target_mode",
+        "format_key": "help_train_sequence_visualization_target_mode_format",
+        "meaning_key": "config_module_visualization_target_mode",
+        "group_key": "help_group_visual_samples",
+        "type": "str",
+        "default": "best_pred",
+        "choices": [
+          "best_pred",
+          "pred",
+          "true",
+          "fixed",
+          "all",
+          "selected"
+        ]
+      },
+      {
+        "name": "visualization.topk",
+        "format_key": "help_train_sequence_scheduler_patience_format",
+        "meaning_key": "config_module_visualization_topk",
+        "group_key": "help_group_visualization",
+        "type": "int",
+        "default": 10
+      },
+      {
+        "name": "visualization.video_fps",
+        "format_key": "help_train_sequence_visualization_video_fps_format",
+        "meaning_key": "config_module_visualization_video_fps",
+        "group_key": "help_group_visual_video",
+        "type": "float",
+        "default": 5.0
+      },
+      {
+        "name": "visualization.video_include_best",
+        "format_key": "help_train_sequence_loss_asl_disable_torch_grad_focal_loss_format",
+        "meaning_key": "config_module_visualization_video_include_best",
+        "group_key": "help_group_visual_video",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "visualization.video_max_height",
+        "format_key": "help_train_sequence_visualization_video_max_height_format",
+        "meaning_key": "config_module_visualization_video_max_height",
+        "group_key": "help_group_visual_video",
+        "type": "int",
+        "default": 1080
+      },
+      {
+        "name": "visualization.video_max_width",
+        "format_key": "help_train_sequence_visualization_video_max_width_format",
+        "meaning_key": "config_module_visualization_video_max_width",
+        "group_key": "help_group_visual_video",
+        "type": "int",
+        "default": 1920
+      },
+      {
+        "name": "visualization.video_min_frames",
+        "format_key": "help_train_sequence_model_attention_num_layers_format",
+        "meaning_key": "config_module_visualization_video_min_frames",
+        "group_key": "help_group_visual_video",
+        "type": "int",
+        "default": 2
+      },
+      {
+        "name": "visualization.video_mode",
+        "format_key": "help_train_sequence_visualization_video_mode_format",
+        "meaning_key": "config_module_visualization_video_mode",
+        "group_key": "help_group_visual_video",
+        "type": "str",
+        "default": "none",
+        "choices": [
+          "none",
+          "mp4",
+          "gif",
+          "both"
+        ]
+      }
+    ]
+  },
+  "data": {
+    "matrix": [
+      {
+        "name": "-op, --option",
+        "format_key": "help_data_matrix__op_option_format",
+        "meaning_key": "op_type_desc",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": "1",
+        "cli_meaning_key": "cli_meaning_op_type_desc"
+      },
+      {
+        "name": "-i, --inputFile",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "input_path_desc",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "-ex, --excludeFile",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "filter_path_desc",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "-col, --colConflictChoice",
+        "format_key": "help_data_matrix__col_colconflictchoice_format",
+        "meaning_key": "col_conflict_choice_desc",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": "k"
+      },
+      {
+        "name": "-row, --rowConflictChoice",
+        "format_key": "help_data_matrix__col_colconflictchoice_format",
+        "meaning_key": "row_conflict_choice_desc",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": "k"
+      },
+      {
+        "name": "-log, --applyLog1p",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "log1p_desc",
+        "group_key": "help_group_data",
+        "type": "flag",
+        "default": false
+      },
+      {
+        "name": "-num, --outputFileNum",
+        "format_key": "help_train_matrix__gas_gradaccumsteps_format",
+        "meaning_key": "output_num_desc",
+        "group_key": "help_group_data",
+        "type": "int",
+        "default": 3,
+        "cli_meaning_key": "cli_meaning_output_num_desc"
+      },
+      {
+        "name": "-t, --modelType",
+        "format_key": "help_data_matrix__t_modeltype_format",
+        "meaning_key": "model_type_desc",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": "cls",
+        "cli_meaning_key": "cli_meaning_model_type_desc"
+      },
+      {
+        "name": "-l, --labelName",
+        "format_key": "help_data_matrix__l_labelname_format",
+        "meaning_key": "label_col_desc",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": "target",
+        "cli_meaning_key": "cli_meaning_label_col_desc"
+      },
+      {
+        "name": "-v, --valScale",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "split_basis_desc",
+        "group_key": "help_group_data",
+        "type": "list",
+        "default": "0.15,0.15",
+        "cli_meaning_key": "cli_meaning_split_basis_desc"
+      },
+      {
+        "name": "-od, --outputDir",
+        "format_key": "help_data_matrix__od_outputdir_format",
+        "meaning_key": "output_dir_desc",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": "runs/data",
+        "cli_meaning_key": "cli_meaning_output_dir_desc"
+      },
+      {
+        "name": "-o, --outputFileName",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "output_name_desc",
+        "group_key": "help_group_data",
+        "type": "list",
+        "default": "train,val,test",
+        "cli_meaning_key": "cli_meaning_output_name_desc",
+        "derived_default_key": "cli_default_output_filename"
+      },
+      {
+        "name": "-s, --shuffleIdx",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "idx_file_desc",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--seed",
+        "format_key": "help_train_matrix__visinterval_format",
+        "meaning_key": "matrix_data_seed_argument",
+        "group_key": "help_group_data",
+        "type": "int",
+        "default": 42
+      },
+      {
+        "name": "--no-apply-log1p",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "log1p_desc",
+        "group_key": "help_group_data",
+        "type": "flag",
+        "default": true
+      },
+      {
+        "name": "--inspect-features",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "help_data_matrix__inspect_features_meaning",
+        "group_key": "help_group_data",
+        "type": "flag",
+        "default": false
+      },
+      {
+        "name": "--no-inspect-features",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "matrix_data_help_inspect_features",
+        "group_key": "help_group_data",
+        "type": "flag",
+        "default": true
+      }
+    ],
+    "sequence": [
+      {
+        "name": "--input-format",
+        "format_key": "data_tensor_format_values",
+        "meaning_key": "ui_configuration_input_format",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--input-layout",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "data_tensor_help_input_layout",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--source-type",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "data_tensor_help_source_type",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--label-file",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "data_tensor_help_label_file",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--image-mode",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "data_tensor_help_image_mode",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--image-size",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "data_tensor_help_image_size",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--image-scale",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "data_tensor_help_image_scale",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--feature-field",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "data_tensor_help_feature_field",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--label-field",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "data_tensor_help_label_field",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--file-column",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "data_tensor_help_file_column",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      }
+    ]
+  },
+  "visualize": {
+    "matrix": [
+      {
+        "name": "--model",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "matrix_visual_cli_model",
+        "group_key": "help_group_data",
+        "operation": "recover",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--paraDict",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "matrix_visual_cli_para_dict",
+        "group_key": "help_group_data",
+        "operation": "recover",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--train",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "matrix_visual_cli_train",
+        "group_key": "help_group_data",
+        "operation": "recover",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--val",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "matrix_visual_cli_val",
+        "group_key": "help_group_data",
+        "operation": "recover",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--template",
+        "format_key": "help_train_matrix__vistemplate_format",
+        "meaning_key": "matrix_visual_cli_template_name",
+        "group_key": "help_group_visual_style",
+        "operation": "recover",
+        "type": "str",
+        "default": "default"
+      },
+      {
+        "name": "--visual-config",
+        "format_key": "help_visualize_matrix__visual_config_format",
+        "meaning_key": "help_visualize_matrix__visual_config_meaning",
+        "group_key": "help_group_visualization",
+        "operation": "recover",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--outputDir",
+        "format_key": "help_visualize_matrix__outputdir_format",
+        "meaning_key": "matrix_visual_cli_output_dir",
+        "group_key": "help_group_data",
+        "operation": "recover",
+        "type": "str",
+        "default": null,
+        "derived_default_key": "path_default_visual_output"
+      },
+      {
+        "name": "--name",
+        "format_key": "help_visualize_matrix__name_format",
+        "meaning_key": "matrix_visual_cli_name",
+        "group_key": "help_group_visual_video",
+        "operation": "recover",
+        "type": "str",
+        "default": "current"
+      },
+      {
+        "name": "--modelMode",
+        "format_key": "help_train_matrix__mm_modelmode_format",
+        "meaning_key": "matrix_visual_cli_model_mode",
+        "group_key": "help_group_model",
+        "operation": "recover",
+        "type": "str",
+        "default": "dense",
+        "choices": [
+          "dense",
+          "sparse"
+        ]
+      },
+      {
+        "name": "--batchSize",
+        "format_key": "help_train_sequence_model_attention_external_scalar_hidden_dim_format",
+        "meaning_key": "matrix_visual_cli_batch_size",
+        "group_key": "help_group_visual_runtime",
+        "operation": "recover",
+        "type": "int",
+        "default": 32
+      },
+      {
+        "name": "--device",
+        "format_key": "help_train_matrix__dv_device_format",
+        "meaning_key": "matrix_visual_cli_device",
+        "group_key": "help_group_visual_runtime",
+        "operation": "recover",
+        "type": "str",
+        "default": "auto"
+      },
+      {
+        "name": "--dtype",
+        "format_key": "help_visualize_matrix__dtype_format",
+        "meaning_key": "matrix_visual_cli_dtype",
+        "group_key": "help_group_visual_runtime",
+        "operation": "recover",
+        "type": "str",
+        "default": "float32"
+      },
+      {
+        "name": "--applyLog1p",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "matrix_visual_cli_apply_log1p",
+        "group_key": "help_group_data",
+        "operation": "recover",
+        "type": "flag",
+        "default": null
+      },
+      {
+        "name": "--noApplyLog1p",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "matrix_visual_cli_no_log1p",
+        "group_key": "help_group_data",
+        "operation": "recover",
+        "type": "flag",
+        "default": true
+      },
+      {
+        "name": "--applyZscore",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "matrix_visual_cli_apply_zscore",
+        "group_key": "help_group_data",
+        "operation": "recover",
+        "type": "flag",
+        "default": false
+      },
+      {
+        "name": "--fitLandmarksWithSamples",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "matrix_visual_cli_fit_landmarks",
+        "group_key": "help_group_visualization",
+        "operation": "recover",
+        "type": "flag",
+        "default": false
+      },
+      {
+        "name": "--randomState",
+        "format_key": "help_train_matrix__seed_format",
+        "meaning_key": "matrix_visual_cli_random_state",
+        "group_key": "help_group_visualization",
+        "operation": "recover",
+        "type": "int",
+        "default": 42
+      },
+      {
+        "name": "--numClasses",
+        "format_key": "help_train_matrix__visinterval_format",
+        "meaning_key": "matrix_visual_cli_num_classes",
+        "group_key": "help_group_visualization",
+        "operation": "recover",
+        "type": "int",
+        "default": null
+      },
+      {
+        "name": "--showLandmarkTrajectory",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "show_landmark_trajectory_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover",
+        "type": "flag",
+        "default": false,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--hideLandmarkTrajectory",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "hide_landmark_trajectory_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover",
+        "type": "flag",
+        "default": true
+      },
+      {
+        "name": "--landmarkTrajectoryGlobalFade",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "landmark_trajectory_global_fade_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover",
+        "type": "flag",
+        "default": false,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--noLandmarkTrajectoryGlobalFade",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "landmark_trajectory_no_global_fade_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover",
+        "type": "flag",
+        "default": true
+      },
+      {
+        "name": "--landmarkTrajectoryGlobalFadeFrames",
+        "format_key": "help_train_matrix__visinterval_format",
+        "meaning_key": "landmark_trajectory_global_fade_frames_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover",
+        "type": "int",
+        "default": 50,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryRollingFade",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "landmark_trajectory_rolling_fade_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover",
+        "type": "flag",
+        "default": false,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--noLandmarkTrajectoryRollingFade",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "landmark_trajectory_no_rolling_fade_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover",
+        "type": "flag",
+        "default": true
+      },
+      {
+        "name": "--landmarkTrajectoryRollingFrames",
+        "format_key": "help_train_matrix__visinterval_format",
+        "meaning_key": "landmark_trajectory_rolling_frames_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover",
+        "type": "int",
+        "default": 10,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryInterval",
+        "format_key": "help_train_matrix__visinterval_format",
+        "meaning_key": "landmark_trajectory_interval_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover",
+        "type": "int",
+        "default": 1,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryWindow",
+        "format_key": "help_train_matrix__visinterval_format",
+        "meaning_key": "landmark_trajectory_window_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover",
+        "type": "int",
+        "default": 1,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryAlpha",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "landmark_trajectory_alpha_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover",
+        "type": "float",
+        "default": 0.35,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryLinewidth",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "landmark_trajectory_linewidth_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover",
+        "type": "float",
+        "default": 1.2,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryFadeOut",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "landmark_trajectory_fade_out_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover",
+        "type": "str",
+        "default": null,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryFadeBasis",
+        "format_key": "help_train_matrix__landmarktrajectoryfadebasis_format",
+        "meaning_key": "landmark_trajectory_fade_basis_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover",
+        "type": "str",
+        "default": "epoch",
+        "choices": [
+          "epoch",
+          "time",
+          "frame"
+        ],
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryFadeRule",
+        "format_key": "help_train_matrix__landmarktrajectoryfaderule_format",
+        "meaning_key": "landmark_trajectory_fade_rule_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover",
+        "type": "str",
+        "default": "older_than",
+        "choices": [
+          "older_than",
+          "before",
+          "after",
+          "linear"
+        ],
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryFadeTimeUnit",
+        "format_key": "help_train_matrix__landmarktrajectoryfadetimeunit_format",
+        "meaning_key": "landmark_trajectory_fade_time_unit_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover",
+        "type": "str",
+        "default": "seconds",
+        "choices": [
+          "seconds",
+          "minutes"
+        ],
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryFadeAlphaScale",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "landmark_trajectory_fade_alpha_scale_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover",
+        "type": "float",
+        "default": 0.25,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--modelDir",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "matrix_visual_cli_model_dir",
+        "group_key": "help_group_data",
+        "operation": "recover-dir",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--paraDict",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "matrix_visual_cli_para_dict",
+        "group_key": "help_group_data",
+        "operation": "recover-dir",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--train",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "matrix_visual_cli_train",
+        "group_key": "help_group_data",
+        "operation": "recover-dir",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--val",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "matrix_visual_cli_val",
+        "group_key": "help_group_data",
+        "operation": "recover-dir",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--template",
+        "format_key": "help_train_matrix__vistemplate_format",
+        "meaning_key": "matrix_visual_cli_template_name",
+        "group_key": "help_group_visual_style",
+        "operation": "recover-dir",
+        "type": "str",
+        "default": "default"
+      },
+      {
+        "name": "--visual-config",
+        "format_key": "help_visualize_matrix__visual_config_format",
+        "meaning_key": "help_visualize_matrix__visual_config_meaning",
+        "group_key": "help_group_visualization",
+        "operation": "recover-dir",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "--outputDir",
+        "format_key": "help_visualize_matrix__outputdir_format_2",
+        "meaning_key": "matrix_visual_cli_output_dir",
+        "group_key": "help_group_data",
+        "operation": "recover-dir",
+        "type": "str",
+        "default": null,
+        "derived_default_key": "path_default_visual_output"
+      },
+      {
+        "name": "--visInterval",
+        "format_key": "help_train_matrix__visinterval_format",
+        "meaning_key": "matrix_visual_cli_vis_interval",
+        "group_key": "help_group_visualization",
+        "operation": "recover-dir",
+        "type": "int",
+        "default": 1,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--modelMode",
+        "format_key": "help_train_matrix__mm_modelmode_format",
+        "meaning_key": "matrix_visual_cli_model_mode",
+        "group_key": "help_group_model",
+        "operation": "recover-dir",
+        "type": "str",
+        "default": "dense",
+        "choices": [
+          "dense",
+          "sparse"
+        ]
+      },
+      {
+        "name": "--batchSize",
+        "format_key": "help_train_sequence_model_attention_external_scalar_hidden_dim_format",
+        "meaning_key": "matrix_visual_cli_batch_size",
+        "group_key": "help_group_visual_runtime",
+        "operation": "recover-dir",
+        "type": "int",
+        "default": 32
+      },
+      {
+        "name": "--device",
+        "format_key": "help_train_matrix__dv_device_format",
+        "meaning_key": "matrix_visual_cli_device",
+        "group_key": "help_group_visual_runtime",
+        "operation": "recover-dir",
+        "type": "str",
+        "default": "auto"
+      },
+      {
+        "name": "--dtype",
+        "format_key": "help_visualize_matrix__dtype_format",
+        "meaning_key": "matrix_visual_cli_dtype",
+        "group_key": "help_group_visual_runtime",
+        "operation": "recover-dir",
+        "type": "str",
+        "default": "float32"
+      },
+      {
+        "name": "--applyLog1p",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "matrix_visual_cli_apply_log1p",
+        "group_key": "help_group_data",
+        "operation": "recover-dir",
+        "type": "flag",
+        "default": null
+      },
+      {
+        "name": "--noApplyLog1p",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "matrix_visual_cli_no_log1p",
+        "group_key": "help_group_data",
+        "operation": "recover-dir",
+        "type": "flag",
+        "default": true
+      },
+      {
+        "name": "--applyZscore",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "matrix_visual_cli_apply_zscore",
+        "group_key": "help_group_data",
+        "operation": "recover-dir",
+        "type": "flag",
+        "default": false
+      },
+      {
+        "name": "--fitLandmarksWithSamples",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "matrix_visual_cli_fit_landmarks",
+        "group_key": "help_group_visualization",
+        "operation": "recover-dir",
+        "type": "flag",
+        "default": false
+      },
+      {
+        "name": "--randomState",
+        "format_key": "help_train_matrix__seed_format",
+        "meaning_key": "matrix_visual_cli_random_state",
+        "group_key": "help_group_visualization",
+        "operation": "recover-dir",
+        "type": "int",
+        "default": 42
+      },
+      {
+        "name": "--numClasses",
+        "format_key": "help_train_matrix__visinterval_format",
+        "meaning_key": "matrix_visual_cli_num_classes",
+        "group_key": "help_group_visualization",
+        "operation": "recover-dir",
+        "type": "int",
+        "default": null
+      },
+      {
+        "name": "--showLandmarkTrajectory",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "show_landmark_trajectory_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover-dir",
+        "type": "flag",
+        "default": false,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--hideLandmarkTrajectory",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "hide_landmark_trajectory_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover-dir",
+        "type": "flag",
+        "default": true
+      },
+      {
+        "name": "--landmarkTrajectoryGlobalFade",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "landmark_trajectory_global_fade_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover-dir",
+        "type": "flag",
+        "default": false,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--noLandmarkTrajectoryGlobalFade",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "landmark_trajectory_no_global_fade_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover-dir",
+        "type": "flag",
+        "default": true
+      },
+      {
+        "name": "--landmarkTrajectoryGlobalFadeFrames",
+        "format_key": "help_train_matrix__visinterval_format",
+        "meaning_key": "landmark_trajectory_global_fade_frames_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover-dir",
+        "type": "int",
+        "default": 50,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryRollingFade",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "landmark_trajectory_rolling_fade_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover-dir",
+        "type": "flag",
+        "default": false,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--noLandmarkTrajectoryRollingFade",
+        "format_key": "config_parameter_kind_boolean",
+        "meaning_key": "landmark_trajectory_no_rolling_fade_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover-dir",
+        "type": "flag",
+        "default": true
+      },
+      {
+        "name": "--landmarkTrajectoryRollingFrames",
+        "format_key": "help_train_matrix__visinterval_format",
+        "meaning_key": "landmark_trajectory_rolling_frames_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover-dir",
+        "type": "int",
+        "default": 10,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryInterval",
+        "format_key": "help_train_matrix__visinterval_format",
+        "meaning_key": "landmark_trajectory_interval_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover-dir",
+        "type": "int",
+        "default": 1,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryWindow",
+        "format_key": "help_train_matrix__visinterval_format",
+        "meaning_key": "landmark_trajectory_window_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover-dir",
+        "type": "int",
+        "default": 1,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryAlpha",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "landmark_trajectory_alpha_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover-dir",
+        "type": "float",
+        "default": 0.35,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryLinewidth",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "landmark_trajectory_linewidth_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover-dir",
+        "type": "float",
+        "default": 1.2,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryFadeOut",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "landmark_trajectory_fade_out_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover-dir",
+        "type": "str",
+        "default": null,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryFadeBasis",
+        "format_key": "help_train_matrix__landmarktrajectoryfadebasis_format",
+        "meaning_key": "landmark_trajectory_fade_basis_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover-dir",
+        "type": "str",
+        "default": "epoch",
+        "choices": [
+          "epoch",
+          "time",
+          "frame"
+        ],
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryFadeRule",
+        "format_key": "help_train_matrix__landmarktrajectoryfaderule_format",
+        "meaning_key": "landmark_trajectory_fade_rule_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover-dir",
+        "type": "str",
+        "default": "older_than",
+        "choices": [
+          "older_than",
+          "before",
+          "after",
+          "linear"
+        ],
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryFadeTimeUnit",
+        "format_key": "help_train_matrix__landmarktrajectoryfadetimeunit_format",
+        "meaning_key": "landmark_trajectory_fade_time_unit_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover-dir",
+        "type": "str",
+        "default": "seconds",
+        "choices": [
+          "seconds",
+          "minutes"
+        ],
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--landmarkTrajectoryFadeAlphaScale",
+        "format_key": "help_train_matrix__elp_elasticpos_format",
+        "meaning_key": "landmark_trajectory_fade_alpha_scale_desc_arg",
+        "group_key": "help_group_visual_trajectory",
+        "operation": "recover-dir",
+        "type": "float",
+        "default": 0.25,
+        "default_source_key": "help_default_from_template"
+      },
+      {
+        "name": "--inputDir",
+        "format_key": "help_train_matrix__tr_trainfile_format",
+        "meaning_key": "matrix_visual_cli_input_dir",
+        "group_key": "help_group_data",
+        "operation": "video",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "-o, --output",
+        "format_key": "help_visualize_matrix__o_output_format",
+        "meaning_key": "matrix_visual_cli_output",
+        "group_key": "help_group_visual_video",
+        "operation": "video",
+        "type": "str",
+        "default": "umap_training.mp4"
+      },
+      {
+        "name": "--fps",
+        "format_key": "help_visualize_matrix__fps_format",
+        "meaning_key": "matrix_visual_cli_fps",
+        "group_key": "help_group_visual_video",
+        "operation": "video",
+        "type": "int",
+        "default": 5
+      },
+      {
+        "name": "--framePrefix",
+        "format_key": "help_visualize_matrix__frameprefix_format",
+        "meaning_key": "matrix_visual_cli_frame_prefix",
+        "group_key": "help_group_visual_video",
+        "operation": "video",
+        "type": "str",
+        "default": "umap_epoch_"
+      },
+      {
+        "name": "--visual-config",
+        "format_key": "help_visualize_matrix__visual_config_format",
+        "meaning_key": "help_visualize_matrix__visual_config_meaning_2",
+        "group_key": "help_group_visualization",
+        "operation": "video",
+        "type": "str",
+        "default": null
+      }
+    ],
+    "sequence": [
+      {
+        "name": "visualization.correct_count",
+        "format_key": "help_train_matrix__gas_gradaccumsteps_format",
+        "meaning_key": "config_module_visualization_correct_count",
+        "group_key": "help_group_visual_samples",
+        "type": "int",
+        "default": 1
+      },
+      {
+        "name": "visualization.draw_frame_label",
+        "format_key": "help_boolean_format",
+        "meaning_key": "config_module_visualization_frame_label",
+        "group_key": "help_group_visual_video",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "visualization.enabled",
+        "format_key": "help_boolean_format",
+        "meaning_key": "config_module_visualization_enabled",
+        "group_key": "help_group_visualization",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "visualization.auto_layout",
+        "format_key": "help_boolean_format",
+        "meaning_key": "config_module_visualization_auto_layout",
+        "group_key": "help_group_visual_style",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "visualization.ffmpeg_path",
+        "format_key": "help_train_sequence_visualization_ffmpeg_path_format",
+        "meaning_key": "config_module_visualization_ffmpeg_path",
+        "group_key": "help_group_visual_video",
+        "type": "str",
+        "default": "ffmpeg"
+      },
+      {
+        "name": "visualization.full_heatmap_max_tokens",
+        "format_key": "help_train_sequence_visualization_full_heatmap_max_tokens_format",
+        "meaning_key": "config_module_visualization_heatmap_tokens",
+        "group_key": "help_group_visualization",
+        "type": "int",
+        "default": 256
+      },
+      {
+        "name": "visualization.gif_loop",
+        "format_key": "help_train_matrix__keeplastprocesscheckpoints_format",
+        "meaning_key": "config_module_visualization_gif_loop",
+        "group_key": "help_group_visual_video",
+        "type": "int",
+        "default": 0
+      },
+      {
+        "name": "visualization.include_epoch0",
+        "format_key": "help_train_sequence_loss_asl_disable_torch_grad_focal_loss_format",
+        "meaning_key": "config_module_visualization_include_epoch0",
+        "group_key": "help_group_visualization",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "visualization.incorrect_count",
+        "format_key": "help_train_matrix__gas_gradaccumsteps_format",
+        "meaning_key": "config_module_visualization_incorrect_count",
+        "group_key": "help_group_visual_samples",
+        "type": "int",
+        "default": 1
+      },
+      {
+        "name": "visualization.keep_replay_checkpoints",
+        "format_key": "help_train_sequence_loss_asl_disable_torch_grad_focal_loss_format",
+        "meaning_key": "config_module_visualization_keep_replay",
+        "group_key": "help_group_visualization",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "visualization.logit_candidate_filter",
+        "format_key": "help_train_sequence_visualization_logit_candidate_filter_format",
+        "meaning_key": "config_module_visualization_logit_filter",
+        "group_key": "help_group_visual_samples",
+        "type": "str",
+        "default": "correct_class",
+        "choices": [
+          "all",
+          "correct_class",
+          "correct_per_class"
+        ]
+      },
+      {
+        "name": "visualization.logit_filter_class",
+        "format_key": "help_train_matrix__keeplastprocesscheckpoints_format",
+        "meaning_key": "config_module_visualization_logit_class",
+        "group_key": "help_group_visual_samples",
+        "type": "int",
+        "default": 0
+      },
+      {
+        "name": "visualization.logit_large_count",
+        "format_key": "help_train_matrix__gas_gradaccumsteps_format",
+        "meaning_key": "config_module_visualization_logit_large",
+        "group_key": "help_group_visual_samples",
+        "type": "int",
+        "default": 1
+      },
+      {
+        "name": "visualization.logit_small_count",
+        "format_key": "help_train_matrix__gas_gradaccumsteps_format",
+        "meaning_key": "config_module_visualization_logit_small",
+        "group_key": "help_group_visual_samples",
+        "type": "int",
+        "default": 1
+      },
+      {
+        "name": "visualization.max_landmarks_to_plot",
+        "format_key": "help_train_sequence_model_attention_external_scalar_hidden_dim_format",
+        "meaning_key": "config_module_visualization_max_landmarks",
+        "group_key": "help_group_visualization",
+        "type": "int",
+        "default": 32
+      },
+      {
+        "name": "visualization.overlay_alpha",
+        "format_key": "help_train_sequence_evaluation_threshold_value_format",
+        "meaning_key": "config_module_visualization_overlay_alpha",
+        "group_key": "help_group_visual_style",
+        "type": "float",
+        "default": 0.5
+      },
+      {
+        "name": "visualization.overlay_alphas",
+        "format_key": "help_train_sequence_visualization_overlay_alphas_format",
+        "meaning_key": "config_module_visualization_overlay_alphas",
+        "group_key": "help_group_visual_style",
+        "type": "JSON",
+        "default": [
+          0.5,
+          0.3
+        ]
+      },
+      {
+        "name": "visualization.replay_interval",
+        "format_key": "help_train_sequence_scheduler_patience_format",
+        "meaning_key": "config_module_visualization_replay_interval",
+        "group_key": "help_group_visualization",
+        "type": "int",
+        "default": 10
+      },
+      {
+        "name": "visualization.roi_agreement",
+        "format_key": "help_train_sequence_visualization_roi_agreement_format",
+        "meaning_key": "config_module_visualization_roi_agreement",
+        "group_key": "help_group_visual_style",
+        "type": "str",
+        "default": "continuous",
+        "choices": [
+          "continuous",
+          "none"
+        ]
+      },
+      {
+        "name": "visualization.roi_direction_reduce",
+        "format_key": "help_train_sequence_visualization_roi_direction_reduce_format",
+        "meaning_key": "config_module_visualization_roi_direction",
+        "group_key": "help_group_visual_style",
+        "type": "str",
+        "default": "mean",
+        "choices": [
+          "mean",
+          "median"
+        ]
+      },
+      {
+        "name": "visualization.roi_eps",
+        "format_key": "help_train_sequence_visualization_roi_eps_format",
+        "meaning_key": "config_module_visualization_roi_eps",
+        "group_key": "help_group_visual_style",
+        "type": "float",
+        "default": 1e-06
+      },
+      {
+        "name": "visualization.roi_min_strength",
+        "format_key": "help_train_sequence_runtime_linux_cache_min_free_ratio_format",
+        "meaning_key": "config_module_visualization_roi_min_strength",
+        "group_key": "help_group_visual_style",
+        "type": "float",
+        "default": 0.15
+      },
+      {
+        "name": "visualization.roi_normalization",
+        "format_key": "help_train_sequence_visualization_roi_normalization_format",
+        "meaning_key": "config_module_visualization_roi_normalization",
+        "group_key": "help_group_visual_style",
+        "type": "str",
+        "default": "robust_maxabs",
+        "choices": [
+          "robust_maxabs",
+          "maxabs",
+          "rms",
+          "none"
+        ]
+      },
+      {
+        "name": "visualization.roi_percentile",
+        "format_key": "help_train_sequence_visualization_roi_percentile_format",
+        "meaning_key": "config_module_visualization_roi_percentile",
+        "group_key": "help_group_visual_style",
+        "type": "float",
+        "default": 80.0
+      },
+      {
+        "name": "visualization.roi_quantile",
+        "format_key": "help_train_sequence_visualization_roi_quantile_format",
+        "meaning_key": "config_module_visualization_roi_quantile",
+        "group_key": "help_group_visual_style",
+        "type": "float",
+        "default": 0.95
+      },
+      {
+        "name": "visualization.roi_strength_reduce",
+        "format_key": "help_train_sequence_visualization_roi_strength_reduce_format",
+        "meaning_key": "config_module_visualization_roi_strength",
+        "group_key": "help_group_visual_style",
+        "type": "str",
+        "default": "geomean",
+        "choices": [
+          "geomean",
+          "mean",
+          "min"
+        ]
+      },
+      {
+        "name": "visualization.sample_indices",
+        "format_key": "help_train_sequence_visualization_sample_indices_format",
+        "meaning_key": "config_module_visualization_sample_indices",
+        "group_key": "help_group_visual_samples",
+        "type": "JSON",
+        "default": [
+          0
+        ]
+      },
+      {
+        "name": "visualization.sample_mode",
+        "format_key": "help_train_sequence_visualization_sample_mode_format",
+        "meaning_key": "config_module_visualization_sample_mode",
+        "group_key": "help_group_visual_samples",
+        "type": "str",
+        "default": "indices",
+        "choices": [
+          "indices",
+          "correct",
+          "incorrect",
+          "both",
+          "logit_extremes"
+        ]
+      },
+      {
+        "name": "visualization.save_best",
+        "format_key": "help_train_sequence_loss_asl_disable_torch_grad_focal_loss_format",
+        "meaning_key": "config_module_visualization_save_best",
+        "group_key": "help_group_visualization",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "visualization.score_types",
+        "format_key": "help_train_sequence_visualization_score_types_format",
+        "meaning_key": "config_module_visualization_score_types",
+        "group_key": "help_group_visualization",
+        "type": "JSON",
+        "default": [
+          "response",
+          "dist"
+        ]
+      },
+      {
+        "name": "visualization.show_delta_panel",
+        "format_key": "help_boolean_format",
+        "meaning_key": "config_module_visualization_show_delta",
+        "group_key": "help_group_visual_style",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "visualization.split",
+        "format_key": "help_train_sequence_visualization_split_format",
+        "meaning_key": "config_module_visualization_split",
+        "group_key": "help_group_visual_samples",
+        "type": "str",
+        "default": "val",
+        "choices": [
+          "train",
+          "val",
+          "test",
+          "all"
+        ]
+      },
+      {
+        "name": "visualization.style_template",
+        "format_key": "help_train_sequence_visualization_style_template_format",
+        "meaning_key": "config_module_visualization_style_template",
+        "group_key": "help_group_visual_style",
+        "type": "str",
+        "default": "paper_balanced",
+        "choices": [
+          "paper_compact",
+          "paper_balanced",
+          "presentation_wide",
+          "debug_dense"
+        ]
+      },
+      {
+        "name": "visualization.target_class",
+        "format_key": "help_train_matrix__keeplastprocesscheckpoints_format",
+        "meaning_key": "config_module_visualization_target_class",
+        "group_key": "help_group_visual_samples",
+        "type": "int",
+        "default": 0
+      },
+      {
+        "name": "visualization.target_mode",
+        "format_key": "help_train_sequence_visualization_target_mode_format",
+        "meaning_key": "config_module_visualization_target_mode",
+        "group_key": "help_group_visual_samples",
+        "type": "str",
+        "default": "best_pred",
+        "choices": [
+          "best_pred",
+          "pred",
+          "true",
+          "fixed",
+          "all",
+          "selected"
+        ]
+      },
+      {
+        "name": "visualization.topk",
+        "format_key": "help_train_sequence_scheduler_patience_format",
+        "meaning_key": "config_module_visualization_topk",
+        "group_key": "help_group_visualization",
+        "type": "int",
+        "default": 10
+      },
+      {
+        "name": "visualization.video_fps",
+        "format_key": "help_train_sequence_visualization_video_fps_format",
+        "meaning_key": "config_module_visualization_video_fps",
+        "group_key": "help_group_visual_video",
+        "type": "float",
+        "default": 5.0
+      },
+      {
+        "name": "visualization.video_include_best",
+        "format_key": "help_train_sequence_loss_asl_disable_torch_grad_focal_loss_format",
+        "meaning_key": "config_module_visualization_video_include_best",
+        "group_key": "help_group_visual_video",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "visualization.video_max_height",
+        "format_key": "help_train_sequence_visualization_video_max_height_format",
+        "meaning_key": "config_module_visualization_video_max_height",
+        "group_key": "help_group_visual_video",
+        "type": "int",
+        "default": 1080
+      },
+      {
+        "name": "visualization.video_max_width",
+        "format_key": "help_train_sequence_visualization_video_max_width_format",
+        "meaning_key": "config_module_visualization_video_max_width",
+        "group_key": "help_group_visual_video",
+        "type": "int",
+        "default": 1920
+      },
+      {
+        "name": "visualization.video_min_frames",
+        "format_key": "help_train_sequence_model_attention_num_layers_format",
+        "meaning_key": "config_module_visualization_video_min_frames",
+        "group_key": "help_group_visual_video",
+        "type": "int",
+        "default": 2
+      },
+      {
+        "name": "visualization.video_mode",
+        "format_key": "help_train_sequence_visualization_video_mode_format",
+        "meaning_key": "config_module_visualization_video_mode",
+        "group_key": "help_group_visual_video",
+        "type": "str",
+        "default": "none",
+        "choices": [
+          "none",
+          "mp4",
+          "gif",
+          "both"
+        ]
+      },
+      {
+        "name": "visualization.style.figure.figsize",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_figure_figsize",
+        "group_key": "help_group_visual_style",
+        "type": "float_list_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.figure.facecolor",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_figure_facecolor",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.header.fontsize",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_header_fontsize",
+        "group_key": "help_group_visual_style",
+        "type": "float_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.header.fontweight",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_header_fontweight",
+        "group_key": "help_group_visual_style",
+        "type": "choice_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current",
+        "choices": [
+          "ultralight",
+          "light",
+          "normal",
+          "regular",
+          "book",
+          "medium",
+          "roman",
+          "semibold",
+          "demibold",
+          "demi",
+          "bold",
+          "heavy",
+          "extra bold",
+          "black"
+        ]
+      },
+      {
+        "name": "visualization.style.header.color",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_header_color",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.header.align",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_header_align",
+        "group_key": "help_group_visual_style",
+        "type": "choice_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current",
+        "choices": [
+          "left",
+          "center",
+          "right"
+        ]
+      },
+      {
+        "name": "visualization.style.caption.fontsize",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_caption_fontsize",
+        "group_key": "help_group_visual_style",
+        "type": "float_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.caption.fontweight",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_caption_fontweight",
+        "group_key": "help_group_visual_style",
+        "type": "choice_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current",
+        "choices": [
+          "ultralight",
+          "light",
+          "normal",
+          "regular",
+          "book",
+          "medium",
+          "roman",
+          "semibold",
+          "demibold",
+          "demi",
+          "bold",
+          "heavy",
+          "extra bold",
+          "black"
+        ]
+      },
+      {
+        "name": "visualization.style.caption.color",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_caption_color",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.caption.text",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_caption_text",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.subplot.fontsize",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_subplot_fontsize",
+        "group_key": "help_group_visual_style",
+        "type": "float_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.subplot.fontweight",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_subplot_fontweight",
+        "group_key": "help_group_visual_style",
+        "type": "choice_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current",
+        "choices": [
+          "ultralight",
+          "light",
+          "normal",
+          "regular",
+          "book",
+          "medium",
+          "roman",
+          "semibold",
+          "demibold",
+          "demi",
+          "bold",
+          "heavy",
+          "extra bold",
+          "black"
+        ]
+      },
+      {
+        "name": "visualization.style.subplot.color",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_subplot_color",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.axes.label_fontsize",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_axes_label_fontsize",
+        "group_key": "help_group_visual_style",
+        "type": "float_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.axes.label_fontweight",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_axes_label_fontweight",
+        "group_key": "help_group_visual_style",
+        "type": "choice_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current",
+        "choices": [
+          "ultralight",
+          "light",
+          "normal",
+          "regular",
+          "book",
+          "medium",
+          "roman",
+          "semibold",
+          "demibold",
+          "demi",
+          "bold",
+          "heavy",
+          "extra bold",
+          "black"
+        ]
+      },
+      {
+        "name": "visualization.style.axes.label_color",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_axes_label_color",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.axes.tick_fontsize",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_axes_tick_fontsize",
+        "group_key": "help_group_visual_style",
+        "type": "float_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.axes.tick_color",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_axes_tick_color",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.colorbar.label_fontsize",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_colorbar_label_fontsize",
+        "group_key": "help_group_visual_style",
+        "type": "float_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.colorbar.label_fontweight",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_colorbar_label_fontweight",
+        "group_key": "help_group_visual_style",
+        "type": "choice_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current",
+        "choices": [
+          "ultralight",
+          "light",
+          "normal",
+          "regular",
+          "book",
+          "medium",
+          "roman",
+          "semibold",
+          "demibold",
+          "demi",
+          "bold",
+          "heavy",
+          "extra bold",
+          "black"
+        ]
+      },
+      {
+        "name": "visualization.style.colorbar.label_color",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_colorbar_label_color",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.colorbar.tick_fontsize",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_colorbar_tick_fontsize",
+        "group_key": "help_group_visual_style",
+        "type": "float_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.colorbar.tick_color",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_colorbar_tick_color",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.colormap.input",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_colormap_input",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.colormap.evidence",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_colormap_evidence",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.colormap.overlay",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_colormap_overlay",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.colormap.delta",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_colormap_delta",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.layout.panel_width",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_layout_panel_width",
+        "group_key": "help_group_visual_style",
+        "type": "float_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.layout.panel_height",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_layout_panel_height",
+        "group_key": "help_group_visual_style",
+        "type": "float_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.layout.panel_gap",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_layout_panel_gap",
+        "group_key": "help_group_visual_style",
+        "type": "float_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.layout.colorbar_width",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_layout_colorbar_width",
+        "group_key": "help_group_visual_style",
+        "type": "float_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.layout.colorbar_gap",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_layout_colorbar_gap",
+        "group_key": "help_group_visual_style",
+        "type": "float_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.layout.outer_margin",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_layout_outer_margin",
+        "group_key": "help_group_visual_style",
+        "type": "float_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.layout.left",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_layout_left",
+        "group_key": "help_group_visual_style",
+        "type": "float_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.layout.right",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_layout_right",
+        "group_key": "help_group_visual_style",
+        "type": "float_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.layout.bottom",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_layout_bottom",
+        "group_key": "help_group_visual_style",
+        "type": "float_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.layout.top",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_layout_top",
+        "group_key": "help_group_visual_style",
+        "type": "float_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.layout.wspace",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_layout_wspace",
+        "group_key": "help_group_visual_style",
+        "type": "float_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.labels.input_title",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_labels_input_title",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.labels.evidence_title",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_labels_evidence_title",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.labels.overlay_title",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_labels_overlay_title",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.labels.delta_title",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_labels_delta_title",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.labels.input_colorbar",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_labels_input_colorbar",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.labels.evidence_colorbar",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_labels_evidence_colorbar",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.labels.overlay_colorbar",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_labels_overlay_colorbar",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.labels.delta_colorbar",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_labels_delta_colorbar",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.labels.x_label",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_labels_x_label",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.labels.y_label",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_labels_y_label",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.labels.input_x_label",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_labels_input_x_label",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.labels.input_y_label",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_labels_input_y_label",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.labels.evidence_x_label",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_labels_evidence_x_label",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.labels.evidence_y_label",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_labels_evidence_y_label",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.labels.overlay_x_label",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_labels_overlay_x_label",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.labels.overlay_y_label",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_labels_overlay_y_label",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.labels.delta_x_label",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_labels_delta_x_label",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.style.labels.delta_y_label",
+        "format_key": "help_visual_style_optional_format",
+        "meaning_key": "config_module_visualization_style_labels_delta_y_label",
+        "group_key": "help_group_visual_style",
+        "type": "str_or_null",
+        "default": null,
+        "derived_default_key": "visual_style_inherit_current"
+      },
+      {
+        "name": "visualization.save_primary_figure",
+        "format_key": "help_boolean_format",
+        "meaning_key": "config_module_visualization_save_primary_figure",
+        "group_key": "help_group_visual_style",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "visualization.save_scale_figures",
+        "format_key": "help_boolean_format",
+        "meaning_key": "config_module_visualization_save_scale_figures",
+        "group_key": "help_group_visual_style",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "visualization.save_normalized_figure",
+        "format_key": "help_boolean_format",
+        "meaning_key": "config_module_visualization_save_normalized_figure",
+        "group_key": "help_group_visual_style",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "visualization.save_roi_mask",
+        "format_key": "help_boolean_format",
+        "meaning_key": "config_module_visualization_save_roi_mask",
+        "group_key": "help_group_visual_style",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "visualization.save_raw_evidence",
+        "format_key": "help_boolean_format",
+        "meaning_key": "config_module_visualization_save_raw_evidence",
+        "group_key": "help_group_visual_style",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "visualization.save_landmark_heatmaps",
+        "format_key": "help_boolean_format",
+        "meaning_key": "config_module_visualization_save_landmark_heatmaps",
+        "group_key": "help_group_visual_style",
+        "type": "bool",
+        "default": false
+      }
+    ]
+  },
+  "predict": {
+    "sequence": [
+      {
+        "name": "data.test_path",
+        "format_key": "help_train_sequence_data_test_path_format",
+        "meaning_key": "config_module_optional_test_set_file_path",
+        "group_key": "help_group_data",
+        "type": "str",
+        "default": null
+      },
+      {
+        "name": "evaluation.metrics",
+        "format_key": "help_train_sequence_data_feature_columns_format",
+        "meaning_key": "config_module_evaluation_metrics_enabled_current_task",
+        "group_key": "help_group_evaluation",
+        "type": "JSON",
+        "default": []
+      },
+      {
+        "name": "evaluation.threshold.grid_end",
+        "format_key": "help_train_sequence_evaluation_threshold_grid_end_format",
+        "meaning_key": "train_model_training_field_specs_validation_global_threshold_search_endpoint",
+        "group_key": "help_group_evaluation",
+        "type": "float",
+        "default": 1.0
+      },
+      {
+        "name": "evaluation.threshold.grid_start",
+        "format_key": "help_train_sequence_evaluation_threshold_grid_start_format",
+        "meaning_key": "train_model_training_field_specs_validation_global_threshold_search_start_point",
+        "group_key": "help_group_evaluation",
+        "type": "float",
+        "default": 0.0
+      },
+      {
+        "name": "evaluation.threshold.grid_step",
+        "format_key": "help_train_sequence_evaluation_threshold_grid_step_format",
+        "meaning_key": "train_model_training_field_specs_validation_global_threshold_search_step_size",
+        "group_key": "help_group_evaluation",
+        "type": "float",
+        "default": 0.01
+      },
+      {
+        "name": "evaluation.threshold.mode",
+        "format_key": "help_train_sequence_evaluation_threshold_mode_format",
+        "meaning_key": "config_module_multi_label_threshold_strategy",
+        "group_key": "help_group_evaluation",
+        "type": "str",
+        "default": "fixed",
+        "choices": [
+          "fixed",
+          "validation_global"
+        ]
+      },
+      {
+        "name": "evaluation.threshold.value",
+        "format_key": "help_train_sequence_evaluation_threshold_value_format",
+        "meaning_key": "config_module_fixed_global_threshold",
+        "group_key": "help_group_evaluation",
+        "type": "float",
+        "default": 0.5
+      },
+      {
+        "name": "runtime.device",
+        "format_key": "help_train_matrix__dv_device_format",
+        "meaning_key": "config_module_auto_cpu_single_device_such_as_cuda",
+        "group_key": "help_group_runtime",
+        "type": "str",
+        "default": "auto"
+      },
+      {
+        "name": "runtime.precision",
+        "format_key": "help_train_sequence_runtime_precision_format",
+        "meaning_key": "config_module_precision_strategy",
+        "group_key": "help_group_runtime",
+        "type": "str",
+        "default": "amp_fp16",
+        "choices": [
+          "amp_fp16",
+          "tf32",
+          "fp32"
+        ]
+      }
+    ]
+  }
+}
