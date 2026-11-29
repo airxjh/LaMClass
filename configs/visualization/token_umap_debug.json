@@ -1,0 +1,21 @@
+{
+  "token_umap_enabled": true,
+  "token_umap_layout_mode": "single",
+  "token_umap_layout_include_legend_panel": true,
+  "token_umap_layout_include_metrics_panel": false,
+  "token_umap_metrics_enabled": false,
+  "token_umap_figure_width": 9.6,
+  "token_umap_figure_height": 6.4,
+  "token_umap_title_template": "Token–Landmark UMAP | {model} | epoch {epoch} / {max_epoch}",
+  "token_umap_subtitle_enabled": true,
+  "token_umap_subtitle_template": "{stage_label} | {split} | {color_by} | {reference} | {checkpoint}",
+  "token_umap_legend_outside_axes": false,
+  "token_umap_legend_location": "upper left",
+  "token_umap_legend_show_token_gradient": true,
+  "token_umap_legend_show_metric_info": false,
+  "token_umap_landmark_show_ids": true,
+  "token_umap_landmark_show_count": true,
+  "token_umap_progress_style": "bar",
+  "token_umap_progress_show_reference": true,
+  "token_umap_trace_enabled": false
+}

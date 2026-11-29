@@ -1,0 +1,14 @@
+{
+  "auto_layout": true,
+  "sample_point_size": 4.0,
+  "landmark_point_size": 26.0,
+  "wrong_point_size": 1.8,
+  "sample_alpha": 0.70,
+  "landmark_alpha": 0.90,
+  "wrong_alpha": 0.75,
+  "show_landmark_trajectory": false,
+  "show_class_legend": true,
+  "show_landmark_legend": true,
+  "legend_position": "upper right",
+  "legend_fontsize": 10
+}

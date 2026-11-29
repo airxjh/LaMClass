@@ -1,0 +1,26 @@
+{
+  "auto_layout": true,
+  "style_template": "paper_balanced",
+  "compact_header": true,
+  "max_landmarks_to_plot": 32,
+  "overlay_alpha": 0.35,
+  "style": {
+    "figure": {
+      "figsize": [10.0, 6.0]
+    },
+    "header": {
+      "fontsize": 10
+    },
+    "axes": {
+      "label_fontsize": 8,
+      "tick_fontsize": 7
+    },
+    "labels": {
+      "input_title": "Input",
+      "evidence_title": "Evidence",
+      "overlay_title": "Overlay",
+      "x_label": "feature / time",
+      "y_label": "feature / time"
+    }
+  }
+}
