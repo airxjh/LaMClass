@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.env
+.env.*
+.venv/
+venv/
+env/
+
+# Generated experiment outputs and model artifacts
+runs/
+experiments/
+example/*/runs/
+example/*/experiment/*/model/
+example/*/experiment/*/evaluation_export/
+example/*/dataFiles/reproduced/
+example/*/dataFiles/*.pt
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Generated media
+*.mp4
+*.gif
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local archives and logs
+*.log
+*.tmp
